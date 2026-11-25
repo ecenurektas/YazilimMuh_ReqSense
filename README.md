@@ -46,7 +46,9 @@ YazılımMuh/
 │   └── vite.config.js
 ├── docs/
 │   ├── 01-proje-tanitimi.md       # Bölüm 1: Proje Tanıtımı taslağı
-│   └── 02-gereksinim-analizi.md   # Bölüm 2: Gereksinim Analizi taslağı
+│   ├── 02-gereksinim-analizi.md   # Bölüm 2: Gereksinim Analizi taslağı
+│   ├── 03-sistem-tasarimi.md      # Bölüm 3: Sistem Tasarımı ve UML Diyagramları
+│   └── 04-gelistirme-sureci.md    # Bölüm 4: Geliştirme Süreci ve Uygulama Detayları
 ├── .gitignore
 └── README.md
 ```
@@ -130,6 +132,6 @@ npm run dev
 | **2–4 Aralık** | Frontend MVP Arayüzü (Form, Sekmeli Tablo, Düzenleme, Dışa Aktarma) | Tamamlandı |
 | **5–6 Aralık** | Frontend–Backend Entegrasyonu ve Geçmiş Oturum Yönetimi | Tamamlandı |
 | **7–8 Aralık** | Otomatik Testler (`pytest`), Hata Düzeltme ve `dev -> main` Birleştirmesi | Tamamlandı |
-| **9–10 Aralık** | UML Diyagramları ve Tasarım/Geliştirme Dokümanı (Bölüm 3–4) | Planlandı |
+| **9–10 Aralık** | UML Diyagramları ve Tasarım/Geliştirme Dokümanı (Bölüm 3–4) | Tamamlandı |
 | **11–12 Aralık** | Test Raporu, Sonuç ve Kaynakça (Bölüm 5–7) + PDF Çıktısı | Planlandı |
 | **13–14 Aralık** | Sunum Hazırlığı, Canlı Demo Provası ve Teslim | Planlandı |

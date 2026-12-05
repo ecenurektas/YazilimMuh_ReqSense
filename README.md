@@ -29,6 +29,7 @@ YazılımMuh/
 │   │   ├── routers/       # FastAPI uç noktaları (/api/health, /api/analyze, /api/sessions, /api/export)
 │   │   ├── config.py      # Ortam değişkenleri ve uygulama ayarları
 │   │   └── main.py        # FastAPI uygulama giriş noktası ve CORS ayarları
+│   ├── scripts/           # Sunum B planı için örnek demo oturumu yükleyici (seed_demo_sessions.py)
 │   ├── tests/             # pytest birim ve entegrasyon testleri
 │   ├── .env.example       # Örnek ortam değişkenleri şablonu
 │   ├── pytest.ini         # pytest yapılandırması
@@ -52,8 +53,11 @@ YazılımMuh/
 │   ├── 05-test-ve-dogrulama-raporu.md  # Bölüm 5: Test ve Doğrulama Raporu
 │   ├── 06-sonuc-ve-gelecek-calismalar.md # Bölüm 6: Sonuç ve Gelecek Çalışmalar
 │   ├── 07-kaynakca.md                  # Bölüm 7: Kaynakça
+│   ├── 08-sunum-ve-demo-rehberi.md     # Sunum, canlı demo provası ve B planı rehberi
 │   ├── build_report_pdf.py             # Tüm bölümleri PDF raporuna derleyen betik
-│   └── ReqSense-Proje-Raporu.pdf       # Birleştirilmiş nihai proje raporu (PDF)
+│   ├── build_presentation_pdf.py       # 12 slaytlık 16:9 PDF sunumunu üreten betik
+│   ├── ReqSense-Proje-Raporu.pdf       # Birleştirilmiş nihai proje raporu (PDF)
+│   └── ReqSense-Sunum.pdf              # 12 slaytlık proje sunumu (PDF)
 ├── .gitignore
 └── README.md
 ```
@@ -139,4 +143,4 @@ npm run dev
 | **7–8 Aralık** | Otomatik Testler (`pytest`), Hata Düzeltme ve `dev -> main` Birleştirmesi | Tamamlandı |
 | **9–10 Aralık** | UML Diyagramları ve Tasarım/Geliştirme Dokümanı (Bölüm 3–4) | Tamamlandı |
 | **11–12 Aralık** | Test Raporu, Sonuç ve Kaynakça (Bölüm 5–7) + PDF Çıktısı | Tamamlandı |
-| **13–14 Aralık** | Sunum Hazırlığı, Canlı Demo Provası ve Teslim | Planlandı |
+| **13–14 Aralık** | Sunum Hazırlığı, Canlı Demo Provası ve Teslim | Tamamlandı |

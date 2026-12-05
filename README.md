@@ -45,10 +45,15 @@ YazılımMuh/
 │   ├── package.json
 │   └── vite.config.js
 ├── docs/
-│   ├── 01-proje-tanitimi.md       # Bölüm 1: Proje Tanıtımı taslağı
-│   ├── 02-gereksinim-analizi.md   # Bölüm 2: Gereksinim Analizi taslağı
-│   ├── 03-sistem-tasarimi.md      # Bölüm 3: Sistem Tasarımı ve UML Diyagramları
-│   └── 04-gelistirme-sureci.md    # Bölüm 4: Geliştirme Süreci ve Uygulama Detayları
+│   ├── 01-proje-tanitimi.md            # Bölüm 1: Proje Tanıtımı
+│   ├── 02-gereksinim-analizi.md        # Bölüm 2: Gereksinim Analizi
+│   ├── 03-sistem-tasarimi.md           # Bölüm 3: Sistem Tasarımı ve UML Diyagramları
+│   ├── 04-gelistirme-sureci.md         # Bölüm 4: Geliştirme Süreci ve Uygulama Detayları
+│   ├── 05-test-ve-dogrulama-raporu.md  # Bölüm 5: Test ve Doğrulama Raporu
+│   ├── 06-sonuc-ve-gelecek-calismalar.md # Bölüm 6: Sonuç ve Gelecek Çalışmalar
+│   ├── 07-kaynakca.md                  # Bölüm 7: Kaynakça
+│   ├── build_report_pdf.py             # Tüm bölümleri PDF raporuna derleyen betik
+│   └── ReqSense-Proje-Raporu.pdf       # Birleştirilmiş nihai proje raporu (PDF)
 ├── .gitignore
 └── README.md
 ```
@@ -133,5 +138,5 @@ npm run dev
 | **5–6 Aralık** | Frontend–Backend Entegrasyonu ve Geçmiş Oturum Yönetimi | Tamamlandı |
 | **7–8 Aralık** | Otomatik Testler (`pytest`), Hata Düzeltme ve `dev -> main` Birleştirmesi | Tamamlandı |
 | **9–10 Aralık** | UML Diyagramları ve Tasarım/Geliştirme Dokümanı (Bölüm 3–4) | Tamamlandı |
-| **11–12 Aralık** | Test Raporu, Sonuç ve Kaynakça (Bölüm 5–7) + PDF Çıktısı | Planlandı |
+| **11–12 Aralık** | Test Raporu, Sonuç ve Kaynakça (Bölüm 5–7) + PDF Çıktısı | Tamamlandı |
 | **13–14 Aralık** | Sunum Hazırlığı, Canlı Demo Provası ve Teslim | Planlandı |

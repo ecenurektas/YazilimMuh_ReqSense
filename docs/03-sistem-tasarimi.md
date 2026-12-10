@@ -200,6 +200,7 @@ Veritabanı katmanı `backend/app/database.py` üzerinde tanımlanmıştır. Her
 
 ```mermaid
 erDiagram
+    direction LR
     analysis_sessions ||--o{ requirements : "CASCADE DELETE"
     analysis_sessions ||--o{ user_stories : "CASCADE DELETE"
     requirements |o--o{ user_stories : "SET NULL"

@@ -404,12 +404,14 @@ def build_pdf() -> Path:
       color: #1e3a8a;
       margin: 16pt 0 7pt 0;
       page-break-after: avoid;
+      break-after: avoid;
     }}
     h3 {{
       font-size: 11pt;
       color: #0f172a;
       margin: 12pt 0 5pt 0;
       page-break-after: avoid;
+      break-after: avoid;
     }}
     h4 {{
       font-size: 10.2pt;
@@ -420,6 +422,10 @@ def build_pdf() -> Path:
     p {{
       margin: 0 0 8pt 0;
       text-align: left;
+    }}
+    p:has(+ .mermaid-wrap) {{
+      page-break-after: avoid;
+      break-after: avoid;
     }}
     ul, ol {{
       margin: 4pt 0 10pt 0;
@@ -495,16 +501,25 @@ def build_pdf() -> Path:
     }}
     .mermaid-wrap {{
       margin: 10pt 0 14pt 0;
-      padding: 8pt;
+      padding: 10pt;
       border: 0.75pt solid #e2e8f0;
       border-radius: 5pt;
       background: #ffffff;
       text-align: center;
       break-inside: avoid;
+      page-break-inside: avoid;
+      overflow: hidden;
+    }}
+    .mermaid {{
+      display: block;
+      width: 100%;
+      overflow: hidden;
     }}
     .mermaid svg {{
+      display: block;
+      margin: 0 auto;
       max-width: 100% !important;
-      height: auto !important;
+      height: auto;
     }}
     a {{
       color: #4338ca;
@@ -543,9 +558,48 @@ def build_pdf() -> Path:
 
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
   <script>
-    if (window.mermaid) {{
-      mermaid.initialize({{ startOnLoad: true, theme: "default", securityLevel: "loose" }});
-    }}
+    (async function renderAndFitMermaid() {{
+      if (!window.mermaid) return;
+      mermaid.initialize({{
+        startOnLoad: false,
+        theme: "default",
+        securityLevel: "loose",
+        er: {{ layoutDirection: "LR", entityPadding: 10, fontSize: 12 }},
+        flowchart: {{ useMaxWidth: true }},
+        class: {{ useMaxWidth: true }},
+        sequence: {{ useMaxWidth: true }},
+      }});
+      await mermaid.run({{ querySelector: ".mermaid" }});
+
+      const maxW = 630;
+      const maxH = 580;
+      document.querySelectorAll(".mermaid svg").forEach((svg) => {{
+        const vb = svg.viewBox && svg.viewBox.baseVal;
+        let w = vb && vb.width ? vb.width : 0;
+        let h = vb && vb.height ? vb.height : 0;
+        if (!w || !h) {{
+          try {{
+            const bbox = svg.getBBox();
+            w = bbox.width || 600;
+            h = bbox.height || 400;
+          }} catch (_e) {{
+            w = 600;
+            h = 400;
+          }}
+        }}
+        const scale = Math.min(1, maxW / w, maxH / h);
+        const finalW = Math.round(w * scale);
+        const finalH = Math.round(h * scale);
+        svg.setAttribute("width", String(finalW));
+        svg.setAttribute("height", String(finalH));
+        svg.style.width = finalW + "px";
+        svg.style.height = finalH + "px";
+        svg.style.maxWidth = "100%";
+        svg.style.display = "block";
+        svg.style.margin = "0 auto";
+      }});
+      document.body.setAttribute("data-mermaid-ready", "true");
+    }})();
   </script>
 </body>
 </html>

@@ -15,6 +15,7 @@ from app.services.exceptions import (
     LLMOutputParseError,
     LLMProviderError,
 )
+from app.services.text_utils import normalize_story_benefit, normalize_story_goal
 
 try:
     from google.genai import _interactions_errors as interactions_errors
@@ -33,7 +34,7 @@ Kurallar:
 2. Gereksinimleri kesin olarak `functional` (`FR-01`, `FR-02`, ...) ve `non_functional` (`NFR-01`, `NFR-02`, ...) biçiminde ayır ve kodla.
 3. Her gereksinime bağlama uygun tek bir MoSCoW önceliği ata: `Must`, `Should`, `Could` veya `Wont`.
 4. Girdi metninde ölçülebilir olmayan, öznel veya muğlak ifadeler varsa (ör. "hızlı olsun", "kullanıcı dostu", "güvenli", "modern", "kolay", "gerektiğinde") ilgili gereksinimin `ambiguity_warning` alanında muğlaklığın nedenini ve somutlaştırma önerisini açıkla; belirsizlik yoksa `ambiguity_warning` değerini `null` bırak.
-5. Önemli fonksiyonel gereksinimler için `US-01`, `US-02` şeklinde Agile Kullanıcı Hikâyeleri (`role`, `goal`, `benefit`) üret ve `related_requirement_code` ile ilgili gereksinim koduna bağla.
+5. Önemli fonksiyonel gereksinimler için `US-01`, `US-02` şeklinde Agile Kullanıcı Hikâyeleri (`role`, `goal`, `benefit`) üret ve `related_requirement_code` ile ilgili gereksinim koduna bağla. Dilbilgisi kuralı: Hikâye "Bir [role] olarak, [goal] istiyorum; böylece [benefit]." şablonuna tam oturmalıdır. `goal` alanı mastar (-mak/-mek) ile bitmeli ancak "istiyorum" içermemelidir; `benefit` alanı ise kesinlikle -mak/-mek ile bitmemeli, 1. tekil şahıs çekimli yüklemle (ör. "zaman kazanabilirim", "hataları azaltabilirim", "süreci anlık takip edebilirim") tamamlanmalıdır.
 6. Her kullanıcı hikâyesi için en az bir adet BDD uyumlu `Given - When - Then` kabul kriteri (`AC-01.1`, ...) oluştur.
 7. Yalnızca tanımlanan JSON şemasına birebir uyan çıktı üret; şema dışı alan ekleme."""
 
@@ -235,5 +236,16 @@ class NLPService:
 
         if clean_title is not None:
             parsed = parsed.model_copy(update={"project_title": clean_title[:255]})
+
+        normalized_stories = [
+            story.model_copy(
+                update={
+                    "goal": normalize_story_goal(story.goal),
+                    "benefit": normalize_story_benefit(story.benefit),
+                }
+            )
+            for story in parsed.user_stories
+        ]
+        parsed = parsed.model_copy(update={"user_stories": normalized_stories})
 
         return parsed, "llm"

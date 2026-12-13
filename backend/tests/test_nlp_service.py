@@ -23,6 +23,11 @@ from app.services.exceptions import (
     LLMProviderError,
 )
 from app.services.nlp_service import NLPService, SYSTEM_PROMPT
+from app.services.text_utils import (
+    format_user_story_sentence,
+    normalize_story_benefit,
+    normalize_story_goal,
+)
 
 
 class _FakeInteractionsAPI:
@@ -348,3 +353,59 @@ def test_nlp_service_raises_output_parse_error_on_invalid_json(bad_output_text: 
     with pytest.raises(LLMOutputParseError) as exc_info:
         service.analyze_text("Sistem kullanıcıların raporlarını güvenli biçimde dışa aktarsın.")
     assert exc_info.value.status_code == 502
+
+
+@pytest.mark.parametrize(
+    ("raw_benefit", "expected"),
+    [
+        ("zaman kazanmak", "zaman kazanabilirim"),
+        ("süreci hızlandırmak.", "süreci hızlandırabilirim"),
+        ("verimlilik sağlamak", "verimlilik sağlayabilirim"),
+        ("hataları önlemek", "hataları önleyebilirim"),
+        ("süreci takip etmek", "süreci takip edebilirim"),
+        ("verileri kaydetmek", "verileri kaydedebilirim"),
+        ("süreci yönetmek", "süreci yönetebilirim"),
+        ("raporları görebilmek", "raporları görebilirim"),
+        ("başvuru yapabilmek", "başvuru yapabilirim"),
+        ("zaman kaybetmemek", "zaman kaybetmem"),
+        ("randevuları kaçırmamak", "randevuları kaçırmam"),
+        ("böylece iş yükümü azaltmak.", "iş yükümü azaltabilirim"),
+        ("evrak teslim sürecini hızlandırabilirim", "evrak teslim sürecini hızlandırabilirim"),
+    ],
+)
+def test_normalize_story_benefit_conjugates_turkish_infinitives(
+    raw_benefit: str, expected: str
+) -> None:
+    """Kullanıcı hikâyesi benefit alanında -mak/-mek mastarlarının çekimli fiile dönüştüğünü doğrular."""
+    assert normalize_story_benefit(raw_benefit) == expected
+
+
+def test_normalize_story_goal_and_sentence_formatting() -> None:
+    """Goal alanındaki mükerrer 'istiyorum' ifadesinin temizlendiğini ve tam cümlenin düzgün kurulduğunu doğrular."""
+    assert normalize_story_goal("staj başvurusu yapmak istiyorum.") == "staj başvurusu yapmak"
+    sentence = format_user_story_sentence(
+        role="Bir Öğrenci olarak",
+        goal="staj başvurusu yapmak istiyorum",
+        benefit="böylece süreci hızlandırmak",
+    )
+    assert sentence == "Bir Öğrenci olarak, staj başvurusu yapmak istiyorum; böylece süreci hızlandırabilirim."
+
+
+def test_nlp_service_normalizes_infinitive_story_benefit_from_llm() -> None:
+    """Gemini -mak/-mek ile biten benefit veya mükerrer 'istiyorum' döndürse bile NLPService'in bunu düzelttiğini doğrular."""
+    payload = _valid_payload_dict()
+    payload["user_stories"][0]["goal"] = "staj başvurumu çevrimiçi gönderebilmek istiyorum"  # type: ignore[index]
+    payload["user_stories"][0]["benefit"] = "zaman kaybetmemek"  # type: ignore[index]
+
+    fake_client = _FakeGeminiClient(
+        response=SimpleNamespace(output_text=json.dumps(payload, ensure_ascii=False))
+    )
+    service = NLPService(
+        settings_obj=Settings(demo_mode=False, gemini_api_key="valid-key"),
+        client=fake_client,
+    )
+
+    output, mode = service.analyze_text("Öğrenciler staj başvurusu yapabilsin ve danışmanlar onaylayabilsin.")
+    assert mode == "llm"
+    assert output.user_stories[0].goal == "staj başvurumu çevrimiçi gönderebilmek"
+    assert output.user_stories[0].benefit == "zaman kaybetmem"

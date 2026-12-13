@@ -7,6 +7,7 @@ import re
 
 from app.models.analysis import AnalysisSession, Requirement
 from app.schemas.analysis import AnalysisSessionDetail, ExportFormat
+from app.services.text_utils import normalize_story_benefit, normalize_story_goal
 
 _TURKISH_CHAR_MAP = str.maketrans(
     {
@@ -132,9 +133,11 @@ def export_to_markdown(session: AnalysisSession) -> str:
             )
             lines.append(f"### {story.code}{related_suffix}")
             lines.append("")
+            clean_goal = normalize_story_goal(story.goal)
+            clean_benefit = normalize_story_benefit(story.benefit)
             lines.append(
-                f"> **Bir** {story.role} **olarak**, {story.goal} **istiyorum**; "
-                f"**böylece** {story.benefit}."
+                f"> **Bir** {story.role} **olarak**, {clean_goal} **istiyorum**; "
+                f"**böylece** {clean_benefit}."
             )
             lines.append("")
             if story.acceptance_criteria:
@@ -177,14 +180,16 @@ def export_to_csv(session: AnalysisSession) -> str:
             f"{ac.code}: Given {ac.given_clause} | When {ac.when_clause} | Then {ac.then_clause}"
             for ac in story.acceptance_criteria
         ]
+        clean_goal = normalize_story_goal(story.goal)
+        clean_benefit = normalize_story_benefit(story.benefit)
         writer.writerow(
             [
                 "User Story",
                 story.code,
                 story.related_requirement_code or "",
                 story.role,
-                f"Bir {story.role} olarak {story.goal}",
-                f"Böylece {story.benefit}",
+                f"Bir {story.role} olarak, {clean_goal} istiyorum",
+                f"Böylece {clean_benefit}.",
                 "",
                 "",
                 "\n".join(criteria_lines),

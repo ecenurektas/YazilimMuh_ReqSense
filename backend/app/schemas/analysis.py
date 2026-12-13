@@ -49,9 +49,21 @@ class LLMUserStory(BaseModel):
         default=None,
         description="İlişkili gereksinim kodu (ör. FR-01).",
     )
-    role: str = Field(description="Kullanıcı rolü (ör. İş Analisti).")
-    goal: str = Field(description="Kullanıcının gerçekleştirmek istediği hedef.")
-    benefit: str = Field(description="Hedefin sağlayacağı iş değeri veya fayda.")
+    role: str = Field(description="Kullanıcı rolü, yalnızca yalın ad olarak (ör. İş Analisti, Öğrenci).")
+    goal: str = Field(
+        description=(
+            "Kullanıcının hedefi; 'Bir [rol] olarak, [hedef] istiyorum' kalıbına uyacak "
+            "şekilde mastar (-mak/-mek) ile bitmeli ve 'istiyorum' kelimesini içermemelidir "
+            "(ör. staj başvurumu çevrimiçi gönderebilmek)."
+        )
+    )
+    benefit: str = Field(
+        description=(
+            "Hedefin sağlayacağı fayda; 'böylece [fayda].' cümlesini doğal tamamlayacak şekilde "
+            "1. tekil şahıs çekimli fiille bitmelidir (-ebilirim/-abilirim/-im); kesinlikle "
+            "-mak/-mek mastar ekiyle bitmemelidir (ör. evrak teslim sürecini hızlandırabilirim)."
+        )
+    )
     acceptance_criteria: list[LLMAcceptanceCriterion] = Field(
         description="Hikâyeye ait Given-When-Then kabul kriterleri listesi."
     )

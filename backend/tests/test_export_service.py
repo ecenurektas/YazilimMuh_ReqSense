@@ -143,3 +143,24 @@ def test_export_to_json_and_build_payload() -> None:
     assert media_type == "application/json; charset=utf-8"
     assert filename.endswith(".json")
     assert json.loads(content_bytes.decode("utf-8"))["id"] == 7
+
+
+def test_exports_normalize_infinitive_user_story_benefits() -> None:
+    """Eski kayıtlardaki -mak/-mek mastarlı benefit alanlarının Markdown ve CSV çıktılarında çekimli fiile döndüğünü doğrular."""
+    session = _build_sample_session()
+    session.user_stories[0].goal = "staj evraklarını yükleyebilmek istiyorum."
+    session.user_stories[0].benefit = "böylece süreci hızlandırmak."
+
+    md = export_to_markdown(session)
+    assert (
+        "> **Bir** Öğrenci **olarak**, staj evraklarını yükleyebilmek **istiyorum**; "
+        "**böylece** süreci hızlandırabilirim."
+    ) in md
+
+    csv_rows = list(csv.DictReader(io.StringIO(export_to_csv(session))))
+    us_row = csv_rows[2]
+    assert (
+        us_row["Başlık / Özet"]
+        == "Bir Öğrenci olarak, staj evraklarını yükleyebilmek istiyorum"
+    )
+    assert us_row["Açıklama"] == "Böylece süreci hızlandırabilirim."

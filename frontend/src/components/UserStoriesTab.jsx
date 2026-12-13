@@ -4,6 +4,11 @@ import {
   nextCriterionCode,
   nextStoryCode,
 } from "../utils/sessionMapper";
+import {
+  normalizeStoryBenefit,
+  normalizeStoryGoal,
+  normalizeStoryRole,
+} from "../utils/userStoryFormatter";
 
 export default function UserStoriesTab({
   userStories,
@@ -171,9 +176,11 @@ export default function UserStoriesTab({
               </div>
 
               <div className="mt-3 rounded-lg border border-indigo-100 bg-indigo-50/60 px-3.5 py-2.5 text-xs leading-relaxed text-indigo-950">
-                <strong>Bir</strong> {story.role || "..."} <strong>olarak</strong>
-                , {story.goal || "..."} <strong>istiyorum</strong>;{" "}
-                <strong>böylece</strong> {story.benefit || "..."}.
+                <strong>Bir</strong> {normalizeStoryRole(story.role) || "..."}{" "}
+                <strong>olarak</strong>,{" "}
+                {normalizeStoryGoal(story.goal) || "..."}{" "}
+                <strong>istiyorum</strong>; <strong>böylece</strong>{" "}
+                {normalizeStoryBenefit(story.benefit) || "..."}.
               </div>
 
               <div className="mt-3 grid gap-3 md:grid-cols-3">

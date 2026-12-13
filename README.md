@@ -55,9 +55,9 @@ YazılımMuh/
 │   ├── 07-kaynakca.md                  # Bölüm 7: Kaynakça
 │   ├── 08-sunum-ve-demo-rehberi.md     # Sunum, canlı demo provası ve B planı rehberi
 │   ├── build_report_pdf.py             # Tüm bölümleri PDF raporuna derleyen betik
-│   ├── build_presentation_pdf.py       # 12 slaytlık 16:9 PDF sunumunu üreten betik
+│   ├── build_presentation_pdf.py       # 10 slaytlık 16:9 PDF sunumunu üreten betik
 │   ├── ReqSense-Proje-Raporu.pdf       # Birleştirilmiş nihai proje raporu (PDF)
-│   └── ReqSense-Sunum.pdf              # 12 slaytlık proje sunumu (PDF)
+│   └── ReqSense-Sunum.pdf              # 10 slaytlık proje sunumu (PDF)
 ├── .gitignore
 └── README.md
 ```

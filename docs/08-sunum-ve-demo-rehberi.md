@@ -4,24 +4,22 @@ Bu rehber, **ReqSense** projesinin **10 dakikalık sunumu**, **adım adım canl�
 
 ---
 
-## 8.1 Sunum Zaman Planı (10 Dakika · 12 Slayt)
+## 8.1 Sunum Zaman Planı (10 Dakika · 10 Slayt)
 
-Sunum dosyası: [ReqSense-Sunum.pdf](file:///c:/Projects/YazilimMuh/docs/ReqSense-Sunum.pdf) (`16:9` geniş ekran, 12 slayt)
+Sunum dosyası: [ReqSense-Sunum.pdf](file:///c:/Projects/YazilimMuh/docs/ReqSense-Sunum.pdf) (`16:9` geniş ekran, 10 slayt)
 
 | Slayt | Süre | Başlık | Konuşma Odağı |
 | :---: | :---: | :--- | :--- |
-| **1** | 0:30 | **Kapak — ReqSense v1.0.0** | Projenin adını ve tek cümlelik değer önerisini tanıtın. |
-| **2** | 0:50 | **Problem Tanımı (ISO/IEC/IEEE 29148)** | Serbest metinlerin manuel analiz maliyeti, *"hızlı olsun / güvenli olsun"* gibi muğlak ifadeler ve eksik kabul kriterleri. |
-| **3** | 0:45 | **Çözüm: 3 Adımlı ReqSense Akışı** | *1. Metin Gir → 2. Yapay Zekâ Analizi → 3. Düzenle & Dışa Aktar* akışını özetleyin. |
-| **4** | 0:40 | **Hedef Kullanıcılar & MoSCoW Kapsamı** | İş analisti, PM/PO, geliştirici/testçi ve öğrenciler; `Must`/`Should` %100 tamamlandı. |
-| **5** | 1:00 | **4 Katmanlı Mimari & Teknoloji Yığını** | React 19 + Vite 6 + Tailwind v4, FastAPI + Pydantic v2, SQLAlchemy + SQLite, Gemini Interactions API. |
-| **6** | 0:50 | **İlişkisel Veritabanı Tasarımı (4 Tablo)** | `analysis_sessions`, `requirements`, `user_stories`, `acceptance_criteria`; `PRAGMA foreign_keys=ON`, `CASCADE` ve `SET NULL`. |
-| **7** | 1:00 | **NLP Çekirdeği & Model Fallback** | JSON Schema zorunluluğu (`Structured Output`), `gemini-3.1-flash-lite -> gemini-3.5-flash-lite` otomatik geçişi ve `DEMO_MODE`. |
-| **8** | 0:45 | **REST API ve Dışa Aktarma Motoru** | 7 uç nokta, `404/422/502/503` hata yönetimi, Markdown SRS, RFC 4180 CSV ve JSON. |
-| **9** | 0:45 | **React MVP Arayüzü ve Geçmiş Yönetimi** | Filtreli düzenleme (`_clientKey`), izlenebilirlik senkronizasyonu ve geçmiş oturum çekmecesi. |
-| **10** | 0:55 | **Test ve Doğrulama Sonuçları** | **39 / 39 `pytest` (`3.57s`)**, `< 500 ms` yerel CRUD/Export, **5.30s** canlı Gemini API, **1602 modül** Vite derlemesi. |
-| **11** | 1:30 | **Canlı Demo Akışı (Plan A & Plan B)** | Doğrudan uygulamaya geçip 6 adımlı canlı gösterimi yapın. |
-| **12** | 0:30 | **Sonuç, v2.0 Yol Haritası & Soru-Cevap** | PDF/ses işleme, Jira API ve embedding tabanlı çelişki tespiti vizyonunu paylaşın. |
+| **1** | 0:30 | **Kapak — ReqSense** | Projenin adını ve tek cümlelik değer önerisini tanıtın. |
+| **2** | 0:50 | **Neden Böyle Bir Sisteme İhtiyaç Var?** | Muğlak müşteri cümleleri (*"çok hızlı, kullanıcı dostu, güvenli"*), zaman maliyeti ve ISO/IEC/IEEE 29148. |
+| **3** | 0:45 | **ReqSense Ne Üretir?** | FR/NFR ayrımı, belirsizlik uyarıları, MoSCoW öncelikleri, kullanıcı hikâyeleri ve Given–When–Then. |
+| **4** | 1:00 | **Sistem Arka Planda Nasıl Çalışır?** | Girdi doğrulama → Şablonlu yapay zekâ & yedek model → İlişkisel kayıt → Düzenleme & dışa aktarım + Demo Modu. |
+| **5** | 0:50 | **Uygulama Nasıl Kullanılır?** | Arayüz önizlemesi üzerinden 4 sade kullanım adımı. |
+| **6** | 0:55 | **Tasarım Detayları: Veri ve İzlenebilirlik** | 4 bağlı varlık, oturum silmede tam temizlik, tekil gereksinimde hikâye koruması ve otomatik kod senkronu. |
+| **7** | 0:50 | **İnsan Odaklı Deneyim ve Çıktılar** | Kaydedilmemiş değişiklik koruması, otomatik kayıt ve Markdown / CSV / JSON çıktıları. |
+| **8** | 0:50 | **Kullanılan Teknolojiler ve Nedenleri** | React 19, FastAPI, Gemini Interactions API, SQLite/SQLAlchemy ve pytest seçim gerekçeleri. |
+| **9** | 0:50 | **Doğrulama ve Ölçülen Sonuçlar** | **39 / 39** test (`3.57s`), `< 500 ms` yerel hız, **5.3 sn** canlı API ve gizlilik doğrulaması. |
+| **10** | 2:40 | **Canlı Demo & Gelecek Vizyonu** | Doğrudan uygulamaya geçip 6 adımlı canlı demoyu gösterin ve v2.0 vizyonuyla kapatın. |
 
 ---
 
@@ -100,7 +98,7 @@ Sunum salonunda internet kesintisi veya API kota/yoğunluk sorunu yaşanması du
 - [x] Frontend `vite build` üretim derlemesi hatasız (`1602` modül)
 - [x] Canlı Gemini API analizi doğrulandı (`gemini-3.1-flash-lite`)
 - [x] Bölüm 1–7 tam proje raporu PDF'i oluşturuldu (`docs/ReqSense-Proje-Raporu.pdf`)
-- [x] 12 slaytlık sunum PDF'i oluşturuldu (`docs/ReqSense-Sunum.pdf`)
+- [x] 10 slaytlık sunum PDF'i oluşturuldu (`docs/ReqSense-Sunum.pdf`)
 - [x] `dev -> main` birleştirmesi tamamlandı
 - [ ] Yerel commit'leri GitHub'a gönder: `git push origin main dev`
 - [ ] `backend/.env` dosyasının `.gitignore` ile repo dışında kaldığını son kez teyit et

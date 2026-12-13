@@ -1,4 +1,4 @@
-"""ReqSense için 12 slaytlık 16:9 PDF proje sunumu oluşturur."""
+"""ReqSense için sade, editoryal 10 slaytlık 16:9 PDF sunumu oluşturur."""
 
 from __future__ import annotations
 
@@ -31,380 +31,489 @@ def _find_browser() -> str:
 
 SLIDES_HTML = """
 <!-- SLIDE 1: KAPAK -->
-<section class="slide slide-cover">
-  <div class="cover-top">
-    <span class="pill pill-indigo">Yazılım Mühendisliği Dönem Projesi</span>
-    <span class="pill pill-slate">v1.0.0 · Aralık 2026</span>
-  </div>
-  <div class="cover-main">
-    <h1>ReqSense</h1>
-    <p class="subtitle">
-      Yapay Zekâ Destekli Yazılım Gereksinim Analizi,<br />
-      Belirsizlik Denetimi ve Agile Çıktı Üretim Sistemi
-    </p>
-    <div class="cover-tags">
-      <span>FR / NFR Ayrıştırma</span>
-      <span>Belirsizlik Tespiti</span>
-      <span>MoSCoW Önceliklendirme</span>
-      <span>Given–When–Then</span>
-      <span>MD · CSV · JSON</span>
+<section class="slide slide-dark slide-cover">
+  <div class="cover-grid">
+    <div class="cover-left">
+      <div class="accent-bar"></div>
+      <h1 class="display-title">ReqSense</h1>
+      <p class="cover-lead">
+        Serbest doğal dil metinlerinden yapılandırılmış, ölçülebilir ve test edilebilir yazılım gereksinimleri üreten yapay zekâ destekli analiz sistemi.
+      </p>
+      <div class="cover-author">
+        <span class="author-name">Ecenur Ektaş</span>
+        <span class="author-sep">·</span>
+        <span>Kastamonu Üniversitesi</span>
+        <span class="author-sep">·</span>
+        <span>Aralık 2026</span>
+      </div>
     </div>
-  </div>
-  <div class="cover-footer">
-    <div><strong>Hazırlayan:</strong> Ecenur Ektaş</div>
-    <div><strong>Kurum:</strong> Kastamonu Üniversitesi</div>
-    <div><strong>Teknolojiler:</strong> FastAPI · Gemini API · SQLite · React 19</div>
+
+    <div class="cover-art">
+      <svg viewBox="0 0 380 420" width="360" height="398" xmlns="http://www.w3.org/2000/svg">
+        <!-- Ham metin bloğu -->
+        <rect x="20" y="24" width="340" height="106" rx="14" fill="#1E2026" stroke="#2F333D" stroke-width="1.2"/>
+        <text x="42" y="54" fill="#9CA3AF" font-family="DM Sans, Segoe UI, sans-serif" font-size="11" font-weight="600" letter-spacing="1.2">SERBEST METİN</text>
+        <rect x="42" y="68" width="248" height="7" rx="3.5" fill="#3F4452"/>
+        <rect x="42" y="85" width="176" height="7" rx="3.5" fill="#B45309" opacity="0.85"/>
+        <rect x="228" y="85" width="88" height="7" rx="3.5" fill="#3F4452"/>
+        <rect x="42" y="102" width="212" height="7" rx="3.5" fill="#3F4452"/>
+
+        <!-- Aşağı akış çizgisi -->
+        <line x1="190" y1="130" x2="190" y2="176" stroke="#14B8A6" stroke-width="1.8" stroke-dasharray="4 4"/>
+        <circle cx="190" cy="154" r="14" fill="#0F766E"/>
+        <path d="M185 153 L190 159 L195 153" fill="none" stroke="#FAF9F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Yapılandırılmış çıktılar -->
+        <rect x="20" y="184" width="162" height="92" rx="12" fill="#1B2727" stroke="#0F766E" stroke-width="1.2"/>
+        <text x="38" y="212" fill="#5EEAD4" font-family="DM Sans, Segoe UI, sans-serif" font-size="11" font-weight="700">FR / NFR</text>
+        <text x="38" y="236" fill="#E4E4E7" font-family="DM Sans, Segoe UI, sans-serif" font-size="12.5">Kodlanmış ve</text>
+        <text x="38" y="254" fill="#E4E4E7" font-family="DM Sans, Segoe UI, sans-serif" font-size="12.5">öncelikli maddeler</text>
+
+        <rect x="198" y="184" width="162" height="92" rx="12" fill="#261E18" stroke="#B45309" stroke-width="1.2"/>
+        <text x="216" y="212" fill="#FBBF24" font-family="DM Sans, Segoe UI, sans-serif" font-size="11" font-weight="700">BELİRSİZLİK</text>
+        <text x="216" y="236" fill="#E4E4E7" font-family="DM Sans, Segoe UI, sans-serif" font-size="12.5">Muğlak ifadelere</text>
+        <text x="216" y="254" fill="#E4E4E7" font-family="DM Sans, Segoe UI, sans-serif" font-size="12.5">somut öneriler</text>
+
+        <rect x="20" y="294" width="340" height="98" rx="12" fill="#1E2026" stroke="#2F333D" stroke-width="1.2"/>
+        <text x="42" y="324" fill="#9CA3AF" font-family="DM Sans, Segoe UI, sans-serif" font-size="11" font-weight="600" letter-spacing="1.2">ÇEVİK ÇIKTILAR &amp; DIŞA AKTARIM</text>
+        <text x="42" y="349" fill="#F4F4F5" font-family="DM Sans, Segoe UI, sans-serif" font-size="13">Kullanıcı Hikâyeleri · Given–When–Then</text>
+        <text x="42" y="372" fill="#5EEAD4" font-family="DM Sans, Segoe UI, sans-serif" font-size="12" font-weight="600">Markdown (.md)   ·   CSV (.csv)   ·   JSON (.json)</text>
+      </svg>
+    </div>
   </div>
 </section>
 
-<!-- SLIDE 2: PROBLEM TANIMI -->
+<!-- SLIDE 2: NEDEN İHTİYAÇ VAR? -->
 <section class="slide">
-  <div class="slide-header">
-    <span class="kicker">Bölüm 1 · Problem Tanımı</span>
-    <h2>Gereksinim Mühendisliğinde Temel Sorunlar</h2>
+  <h2 class="slide-title">Neden böyle bir sisteme ihtiyaç var?</h2>
+  <p class="slide-lead">
+    Yazılım projelerinde en pahalı hatalar kodlama aşamasında değil, en başta yanlış anlaşılan gereksinimlerde ortaya çıkar.
+  </p>
+
+  <div class="split-asymmetric">
+    <div class="quote-panel">
+      <div class="quote-label">Gerçek hayatta paydaş notu</div>
+      <p class="quote-text">
+        “Öğrenciler başvuru yapabilsin, danışmanlar onaylasın. Sistem
+        <span class="hl-warn">çok hızlı çalışsın</span>, arayüzü
+        <span class="hl-warn">kullanıcı dostu</span> olsun, veriler
+        <span class="hl-warn">güvenli saklansın</span> ve
+        <span class="hl-warn">gerektiğinde</span> rapor alabilelim.”
+      </p>
+      <p class="quote-caption">
+        Altı çizili ifadeler özneldir; geliştirici ile müşteri aynı cümleden farklı şeyler anlar.
+      </p>
+    </div>
+
+    <div class="editorial-list">
+      <div class="ed-item">
+        <h3>Manuel analiz zaman alır</h3>
+        <p>Mülakat notlarını fonksiyonel, fonksiyonel olmayan gereksinimlere ve test kriterlerine ayırmak saatler sürer.</p>
+      </div>
+      <div class="ed-item">
+        <h3>Öncelik ve kabul şartı eksiktir</h3>
+        <p>Neyin zorunlu olduğu ve bir işin hangi koşulda “tamamlandı” sayılacağı baştan netleşmez.</p>
+      </div>
+      <div class="ed-item">
+        <h3>Geç fark edilen hata pahalıdır</h3>
+        <p>ISO/IEC/IEEE 29148 standartlarına göre gereksinimler baştan açık, ölçülebilir ve izlenebilir olmalıdır.</p>
+      </div>
+    </div>
   </div>
-  <div class="grid-2">
-    <div class="card card-accent-rose">
-      <h3>1. Yüksek Zaman ve İş Gücü Maliyeti</h3>
-      <p>Mülakat notları, e-postalar ve proje fikirlerinden manuel olarak FR/NFR, User Story ve kabul kriteri çıkarmak saatler alır.</p>
-    </div>
-    <div class="card card-accent-amber">
-      <h3>2. Doğal Dildeki Belirsizlik Riski</h3>
-      <p><em>"Sistem hızlı olsun"</em>, <em>"arayüz kullanıcı dostu görünsün"</em>, <em>"veriler güvenli saklansın"</em> gibi ölçülemez ifadeler yorum farkına yol açar.</p>
-    </div>
-    <div class="card card-accent-sky">
-      <h3>3. Eksik Öncelik ve Kabul Kriteri</h3>
-      <p>Başlangıç dokümanlarında MoSCoW önceliği ve test edilebilir <strong>Given–When–Then</strong> ölçütleri bulunmadığında kapsam kayması oluşur.</p>
-    </div>
-    <div class="card card-accent-indigo">
-      <h3>4. Geç Hata Tespit Maliyeti</h3>
-      <p>ISO/IEC/IEEE 29148 standartlarına göre gereksinim aşamasında fark edilmeyen eksiklikler kodlama ve testte katlanarak büyür.</p>
-    </div>
-  </div>
-  <div class="slide-footer"><span>ReqSense · Yazılım Mühendisliği Sunumu</span><span>2 / 12</span></div>
 </section>
 
-<!-- SLIDE 3: ÇÖZÜM VE 3 ADIMLI İŞ AKIŞI -->
+<!-- SLIDE 3: REQSENSE NE ÜRETİR? -->
 <section class="slide">
-  <div class="slide-header">
-    <span class="kicker">Bölüm 1 · Çözüm Yaklaşımı</span>
-    <h2>ReqSense ile 3 Adımda Standart SRS Çıktısı</h2>
-  </div>
-  <div class="grid-3">
-    <div class="step-card">
-      <div class="step-num">1</div>
-      <h3>Doğal Dil Girdisi</h3>
-      <p>Proje fikri veya mülakat notu serbest metin olarak girilir (min. 20 karakter doğrulaması + hazır senaryolar).</p>
+  <h2 class="slide-title">ReqSense serbest metni nasıl anlamlandırır?</h2>
+  <p class="slide-lead">
+    Kullanıcının yazdığı tek bir paragraftan dört temel yazılım mühendisliği çıktısını aynı anda üretir.
+  </p>
+
+  <div class="output-grid">
+    <div class="output-block">
+      <div class="output-tag tag-teal">Gereksinimler</div>
+      <h3>FR ve NFR ayrımı</h3>
+      <p>Sistemin <strong>ne yapacağını</strong> (fonksiyonel) ve <strong>hangi kalitede yapacağını</strong> (performans, güvenlik, kullanılabilirlik) ayrı ayrı kodlayarak listeler.</p>
     </div>
-    <div class="step-card">
-      <div class="step-num">2</div>
-      <h3>Yapay Zekâ Analizi</h3>
-      <p>Gemini Structured Output ile deterministik FR/NFR, MoSCoW, belirsizlik uyarısı, User Story ve BDD kriterleri üretilir.</p>
+
+    <div class="output-block">
+      <div class="output-tag tag-amber">Kalite Denetimi</div>
+      <h3>Belirsizlik uyarıları</h3>
+      <p>“Hızlı”, “modern”, “kolay” gibi ölçülemez ifadeleri tespit eder ve analiste somut metrik öneren uyarılar ekler.</p>
     </div>
-    <div class="step-card">
-      <div class="step-num">3</div>
-      <h3>Düzenle &amp; Dışa Aktar</h3>
-      <p>İnsan denetimiyle satır içi düzenleme yapılır, SQLite'a kaydedilir ve <code>.md</code>, <code>.csv</code> veya <code>.json</code> olarak indirilir.</p>
+
+    <div class="output-block">
+      <div class="output-tag tag-teal">Kapsam Yönetimi</div>
+      <h3>MoSCoW önceliklendirmesi</h3>
+      <p>Her gereksinimi bağlama göre <strong>Must</strong>, <strong>Should</strong>, <strong>Could</strong> veya <strong>Won’t</strong> olarak sınıflandırır.</p>
+    </div>
+
+    <div class="output-block">
+      <div class="output-tag tag-slate">Çevik ve Test Hazırlığı</div>
+      <h3>Hikâye ve Kabul Kriterleri</h3>
+      <p>Kullanıcı gözünden <em>Rol–Hedef–Fayda</em> hikâyeleri ve doğrudan teste çevrilebilen <em>Given–When–Then</em> ölçütleri yazar.</p>
     </div>
   </div>
-  <div class="callout">
-    <strong>Temel İlke:</strong> Yapay zekâ nihai karar verici değil; iş analistini hızlandıran, belirsizlikleri işaretleyen şeffaf bir taslak yardımcısıdır.
-  </div>
-  <div class="slide-footer"><span>ReqSense · Yazılım Mühendisliği Sunumu</span><span>3 / 12</span></div>
 </section>
 
-<!-- SLIDE 4: HEDEF KULLANICILAR VE MOSCOW KAPSAM -->
+<!-- SLIDE 4: SİSTEM GENEL OLARAK NASIL ÇALIŞIR? -->
 <section class="slide">
-  <div class="slide-header">
-    <span class="kicker">Bölüm 2 · Gereksinimler ve Kapsam</span>
-    <h2>Hedef Kullanıcılar ve MoSCoW Kapsam Başarısı</h2>
-  </div>
-  <div class="grid-2-wide">
-    <div class="card">
-      <h3>Hedef Kullanıcı Grupları</h3>
-      <ul class="clean-list">
-        <li><strong>İş Analistleri:</strong> Görüşme notlarından hızlı ilk SRS taslağı çıkarma ve muğlak ifadeleri yakalama.</li>
-        <li><strong>Proje Yöneticileri / PO:</strong> MoSCoW önceliklendirme ve Jira/Trello uyumlu CSV çıktısı alma.</li>
-        <li><strong>Geliştirici &amp; Testçiler:</strong> Netleşmiş gereksinimlere ve doğrudan test edilebilir Given–When–Then ölçütlerine erişim.</li>
-        <li><strong>Yazılım Mühendisliği Öğrencileri:</strong> Standart gereksinim dokümantasyonu ve izlenebilirlik pratiği.</li>
-      </ul>
+  <h2 class="slide-title">Sistem arka planda nasıl çalışır?</h2>
+  <p class="slide-lead">
+    Kullanıcı metni gönderdiği andan dosyanın indirilmesine kadar tüm süreç dört aşamalı kontrollü bir hattan geçer.
+  </p>
+
+  <div class="pipeline">
+    <div class="pipe-step">
+      <div class="pipe-index">01</div>
+      <h3>Girdi Doğrulama</h3>
+      <p>Metin sunucuya ulaştığında önce boş veya 20 karakterden kısa olup olmadığı denetlenir. Geçersiz girdiler yapay zekâya hiç gitmeden kullanıcıya Türkçe uyarı olarak döner.</p>
     </div>
-    <div class="card">
-      <h3>MoSCoW Kapsam Gerçekleşmesi</h3>
-      <table class="mini-table">
-        <thead><tr><th>Kod</th><th>Modül</th><th>Öncelik</th><th>Durum</th></tr></thead>
-        <tbody>
-          <tr><td>FR-01</td><td>Doğal Dil Analizi &amp; 422 Doğrulama</td><td><span class="badge b-must">Must</span></td><td>Tamamlandı</td></tr>
-          <tr><td>FR-02</td><td>Belirsizlik Uyarısı &amp; MoSCoW</td><td><span class="badge b-must">Must</span></td><td>Tamamlandı</td></tr>
-          <tr><td>FR-03</td><td>Satır İçi Düzenleme &amp; DB Kaydı</td><td><span class="badge b-must">Must</span></td><td>Tamamlandı</td></tr>
-          <tr><td>FR-04</td><td>Markdown &amp; CSV Dışa Aktarma</td><td><span class="badge b-must">Must</span></td><td>Tamamlandı</td></tr>
-          <tr><td>FR-04b / 05</td><td>JSON Export &amp; Geçmiş Oturumlar</td><td><span class="badge b-should">Should</span></td><td>Tamamlandı</td></tr>
-          <tr><td>NFR-01..05</td><td>Performans, Hata Toleransı, Gizlilik</td><td><span class="badge b-must">Must</span></td><td>Tamamlandı</td></tr>
-        </tbody>
-      </table>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step">
+      <div class="pipe-index">02</div>
+      <h3>Şablonlu Yapay Zekâ</h3>
+      <p>Yapay zekâdan serbest yorum değil, kesin tanımlı bir şablonu doldurması istenir. Birincil model yoğunluk verirse sistem beklemeden otomatik olarak yedek modele geçer.</p>
+    </div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step">
+      <div class="pipe-index">03</div>
+      <h3>İlişkisel Kayıt</h3>
+      <p>Doğrulanan sonuçlar tek işlemde veritabanına yazılır. Her kullanıcı hikâyesi ilgili gereksinime, her kabul kriteri de kendi hikâyesine bağlanır.</p>
+    </div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step">
+      <div class="pipe-index">04</div>
+      <h3>Düzenleme &amp; Aktarım</h3>
+      <p>Kullanıcı çıktıyı inceleyip düzenler, değişiklikleri kaydeder ve onaylanan dokümanı Markdown, CSV veya JSON formatında bilgisayarına indirir.</p>
     </div>
   </div>
-  <div class="slide-footer"><span>ReqSense · Yazılım Mühendisliği Sunumu</span><span>4 / 12</span></div>
+
+  <div class="quiet-strip">
+    <strong>Kesintisiz çalışma güvencesi:</strong> İnternet bağlantısı kesilirse veya dış yapay zekâ servisi yanıt vermezse uygulama çökmez; yerleşik çevrimdışı <em>Demo Modu</em> aynı veri yapısıyla süreci sürdürür.
+  </div>
 </section>
 
-<!-- SLIDE 5: 4 KATMANLI MİMARİ VE TEKNOLOJİ YIĞINI -->
+<!-- SLIDE 5: NASIL KULLANILIR? -->
 <section class="slide">
-  <div class="slide-header">
-    <span class="kicker">Bölüm 3 · Sistem Tasarımı</span>
-    <h2>4 Katmanlı Mimari ve Teknoloji Yığını</h2>
+  <h2 class="slide-title">Uygulama nasıl kullanılır?</h2>
+  <p class="slide-lead">
+    Harici bir kılavuza gerek kalmadan, sade bir çalışma alanında birkaç dakika içinde tam analiz elde edilir.
+  </p>
+
+  <div class="usage-layout">
+    <!-- Minimalist Arayüz Önizleme -->
+    <div class="mockup-frame">
+      <div class="mockup-bar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="mockup-url">ReqSense Çalışma Alanı</span>
+        <span class="mockup-status">● Bağlı</span>
+      </div>
+      <div class="mockup-body">
+        <div class="mk-kpis">
+          <div class="mk-kpi"><strong>6</strong><span>Gereksinim</span></div>
+          <div class="mk-kpi mk-kpi-warn"><strong>3</strong><span>Belirsizlik</span></div>
+          <div class="mk-kpi"><strong>3</strong><span>Hikâye</span></div>
+          <div class="mk-kpi"><strong>MD · CSV · JSON</strong><span>Dışa Aktar</span></div>
+        </div>
+        <div class="mk-tabs">
+          <span class="mk-tab active">Gereksinimler</span>
+          <span class="mk-tab">Kullanıcı Hikâyeleri</span>
+          <span class="mk-tab">Proje Özeti</span>
+        </div>
+        <div class="mk-row">
+          <div class="mk-row-top">
+            <span class="mk-code">FR-01</span>
+            <span class="mk-pill must">Must</span>
+            <span class="mk-title">Çevrimiçi Staj Başvuru Formu</span>
+          </div>
+          <div class="mk-desc">Öğrenciler başvuru bilgilerini girip kabul belgesini PDF olarak yükleyebilmelidir.</div>
+        </div>
+        <div class="mk-row">
+          <div class="mk-row-top">
+            <span class="mk-code">NFR-01</span>
+            <span class="mk-pill should">Should</span>
+            <span class="mk-title">Yanıt Süresi Hedefi</span>
+          </div>
+          <div class="mk-warn-box">
+            <strong>Belirsizlik uyarısı:</strong> “Çok hızlı” ifadesi özneldir; örneğin 500 ms altı gibi ölçülebilir bir eşik ekleyin.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="usage-steps">
+      <div class="u-step">
+        <span class="u-num">1</span>
+        <div>
+          <h3>Metni girin veya örnek seçin</h3>
+          <p>Proje fikrinizi yazın ya da tek tıkla hazır paydaş senaryolarından birini yükleyin.</p>
+        </div>
+      </div>
+      <div class="u-step">
+        <span class="u-num">2</span>
+        <div>
+          <h3>Belirsizlikleri filtreleyin</h3>
+          <p>Özet kartlardan genel tabloyu görün; tek tıkla yalnızca muğlak ifadeleri süzün.</p>
+        </div>
+      </div>
+      <div class="u-step">
+        <span class="u-num">3</span>
+        <div>
+          <h3>Satır içi düzenleyip kaydedin</h3>
+          <p>Önceliği değiştirin, yeni madde ekleyin veya netleşen uyarıyı “çözüldü” olarak kapatın.</p>
+        </div>
+      </div>
+      <div class="u-step">
+        <span class="u-num">4</span>
+        <div>
+          <h3>Dışa aktarın veya geçmişten açın</h3>
+          <p>Raporu indirip ekibinizle paylaşın; önceki oturumlarınıza geçmiş panelinden geri dönün.</p>
+        </div>
+      </div>
+    </div>
   </div>
-  <div class="arch-stack">
-    <div class="arch-layer l-ui">
-      <div class="arch-title">1. Sunum Katmanı (Frontend)</div>
-      <div class="arch-detail">React 19 · Vite 6 · Tailwind CSS v4 · Lucide Icons · 9 Modüler Bileşen · <code>sessionStorage</code> Kurtarma</div>
-    </div>
-    <div class="arch-layer l-api">
-      <div class="arch-title">2. API &amp; Doğrulama Katmanı</div>
-      <div class="arch-detail">Python 3.12 · FastAPI 0.165 · Pydantic v2 · CORS · Merkezi <code>404 / 422 / 502 / 503</code> Hata Yöneticileri</div>
-    </div>
-    <div class="arch-layer l-svc">
-      <div class="arch-title">3. İş Mantığı &amp; Servisler</div>
-      <div class="arch-detail"><code>NLPService</code> (Model Fallback) · <code>demo_fallback.py</code> · <code>session_service.py</code> · <code>export_service.py</code></div>
-    </div>
-    <div class="arch-layer l-data">
-      <div class="arch-title">4. Veri Erişim &amp; Harici AI</div>
-      <div class="arch-detail">SQLAlchemy 2.1.9 ORM · SQLite (<code>reqsense.db</code>) · Google Gemini Interactions API (<code>google-genai 3.6.1</code>)</div>
-    </div>
-  </div>
-  <div class="slide-footer"><span>ReqSense · Yazılım Mühendisliği Sunumu</span><span>5 / 12</span></div>
 </section>
 
-<!-- SLIDE 6: VERİTABANI TASARIMI -->
+<!-- SLIDE 6: TASARIM DETAYLARI — VERİ VE İZLENEBİLİRLİK -->
 <section class="slide">
-  <div class="slide-header">
-    <span class="kicker">Bölüm 3 · Veri Modeli</span>
-    <h2>İlişkisel SQLite Veritabanı Tasarımı (4 Tablo)</h2>
+  <h2 class="slide-title">Tasarım detayları: Veri yapısı ve izlenebilirlik</h2>
+  <p class="slide-lead">
+    Üretilen her madde bağımsız metinler değil, birbiriyle izlenebilir ilişkiler kuran dört temel varlık olarak modellenir.
+  </p>
+
+  <div class="er-visual">
+    <svg viewBox="0 0 1120 230" width="100%" height="225" xmlns="http://www.w3.org/2000/svg">
+      <!-- Oturum -->
+      <rect x="10" y="34" width="230" height="162" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6"/>
+      <text x="28" y="64" fill="#0F766E" font-family="DM Sans, Segoe UI, sans-serif" font-size="13" font-weight="700">Analiz Oturumu</text>
+      <line x1="28" y1="76" x2="222" y2="76" stroke="#E4E4E7" stroke-width="1"/>
+      <text x="28" y="100" fill="#27272A" font-family="DM Sans, Segoe UI, sans-serif" font-size="12">Proje başlığı ve özeti</text>
+      <text x="28" y="122" fill="#27272A" font-family="DM Sans, Segoe UI, sans-serif" font-size="12">Orijinal ham metin</text>
+      <text x="28" y="144" fill="#27272A" font-family="DM Sans, Segoe UI, sans-serif" font-size="12">Analiz modu (AI / Demo)</text>
+      <text x="28" y="166" fill="#71717A" font-family="DM Sans, Segoe UI, sans-serif" font-size="11.5">Oluşturulma &amp; güncelleme</text>
+
+      <!-- Oturum -> Gereksinim & Hikaye okları -->
+      <path d="M240 90 L306 90" stroke="#71717A" stroke-width="1.5" fill="none"/>
+      <polygon points="306,86 314,90 306,94" fill="#71717A"/>
+      <text x="252" y="80" fill="#71717A" font-family="DM Sans, Segoe UI, sans-serif" font-size="10.5">1 → N</text>
+
+      <!-- Gereksinimler -->
+      <rect x="316" y="16" width="246" height="196" rx="12" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.4"/>
+      <text x="334" y="46" fill="#18181B" font-family="DM Sans, Segoe UI, sans-serif" font-size="13" font-weight="700">Gereksinimler (FR / NFR)</text>
+      <line x1="334" y1="58" x2="544" y2="58" stroke="#E4E4E7" stroke-width="1"/>
+      <text x="334" y="82" fill="#27272A" font-family="DM Sans, Segoe UI, sans-serif" font-size="12">Benzersiz kod (FR-01, NFR-01)</text>
+      <text x="334" y="104" fill="#27272A" font-family="DM Sans, Segoe UI, sans-serif" font-size="12">Tür ve kategori bilgisi</text>
+      <text x="334" y="126" fill="#27272A" font-family="DM Sans, Segoe UI, sans-serif" font-size="12">Başlık ve ölçülebilir tanım</text>
+      <text x="334" y="148" fill="#27272A" font-family="DM Sans, Segoe UI, sans-serif" font-size="12">MoSCoW öncelik etiketi</text>
+      <text x="334" y="170" fill="#B45309" font-family="DM Sans, Segoe UI, sans-serif" font-size="12" font-weight="600">Belirsizlik uyarısı (varsa)</text>
+
+      <!-- Gereksinim -> Hikaye -->
+      <path d="M562 114 L628 114" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+      <polygon points="628,110 636,114 628,118" fill="#0F766E"/>
+      <text x="572" y="104" fill="#0F766E" font-family="DM Sans, Segoe UI, sans-serif" font-size="10.5" font-weight="600">İzlenebilir</text>
+
+      <!-- Kullanıcı Hikâyeleri -->
+      <rect x="638" y="34" width="216" height="162" rx="12" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.4"/>
+      <text x="656" y="64" fill="#18181B" font-family="DM Sans, Segoe UI, sans-serif" font-size="13" font-weight="700">Kullanıcı Hikâyeleri</text>
+      <line x1="656" y1="76" x2="836" y2="76" stroke="#E4E4E7" stroke-width="1"/>
+      <text x="656" y="100" fill="#27272A" font-family="DM Sans, Segoe UI, sans-serif" font-size="12">Kod (US-01) ve ilgili FR</text>
+      <text x="656" y="122" fill="#27272A" font-family="DM Sans, Segoe UI, sans-serif" font-size="12">Kullanıcı rolü</text>
+      <text x="656" y="144" fill="#27272A" font-family="DM Sans, Segoe UI, sans-serif" font-size="12">Gerçekleşecek hedef</text>
+      <text x="656" y="166" fill="#27272A" font-family="DM Sans, Segoe UI, sans-serif" font-size="12">Sağlanan iş faydası</text>
+
+      <!-- Hikaye -> Kabul Kriteri -->
+      <path d="M854 114 L904 114" stroke="#71717A" stroke-width="1.5" fill="none"/>
+      <polygon points="904,110 912,114 904,118" fill="#71717A"/>
+      <text x="862" y="104" fill="#71717A" font-family="DM Sans, Segoe UI, sans-serif" font-size="10.5">1 → N</text>
+
+      <!-- Kabul Kriterleri -->
+      <rect x="914" y="34" width="196" height="162" rx="12" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.4"/>
+      <text x="932" y="64" fill="#18181B" font-family="DM Sans, Segoe UI, sans-serif" font-size="13" font-weight="700">Kabul Kriterleri</text>
+      <line x1="932" y1="76" x2="1092" y2="76" stroke="#E4E4E7" stroke-width="1"/>
+      <text x="932" y="100" fill="#27272A" font-family="DM Sans, Segoe UI, sans-serif" font-size="12">Kriter kodu (AC-01.1)</text>
+      <text x="932" y="122" fill="#0F766E" font-family="DM Sans, Segoe UI, sans-serif" font-size="12" font-weight="600">Given — Ön koşul</text>
+      <text x="932" y="144" fill="#0F766E" font-family="DM Sans, Segoe UI, sans-serif" font-size="12" font-weight="600">When — Olay</text>
+      <text x="932" y="166" fill="#0F766E" font-family="DM Sans, Segoe UI, sans-serif" font-size="12" font-weight="600">Then — Beklenen sonuç</text>
+    </svg>
   </div>
-  <div class="grid-4">
-    <div class="db-box">
-      <div class="db-head">analysis_sessions</div>
-      <ul>
-        <li><strong>PK</strong> <code>id</code></li>
-        <li><code>title</code>, <code>summary</code></li>
-        <li><code>raw_input</code> (Text)</li>
-        <li><code>source_mode</code> (llm/demo)</li>
-        <li><code>created_at</code>, <code>updated_at</code></li>
-      </ul>
+
+  <div class="three-notes">
+    <div class="note-col">
+      <h4>Bütüncül temizlik</h4>
+      <p>Bir analiz oturumu silindiğinde ona bağlı tüm gereksinim, hikâye ve kriterler geride yetim kayıt bırakmadan temizlenir.</p>
     </div>
-    <div class="db-box">
-      <div class="db-head">requirements</div>
-      <ul>
-        <li><strong>PK</strong> <code>id</code></li>
-        <li><strong>FK</strong> <code>session_id</code> (CASCADE)</li>
-        <li><code>code</code> (FR-01 / NFR-01)</li>
-        <li><code>req_type</code>, <code>category</code></li>
-        <li><code>moscow_priority</code></li>
-        <li><code>ambiguity_warning</code></li>
-      </ul>
+    <div class="note-col">
+      <h4>Veri kaybına karşı koruma</h4>
+      <p>Tekil bir gereksinim silindiğinde ona bağlı kullanıcı hikâyeleri silinmez; yalnızca referans bağı güvenli biçimde boşaltılır.</p>
     </div>
-    <div class="db-box">
-      <div class="db-head">user_stories</div>
-      <ul>
-        <li><strong>PK</strong> <code>id</code></li>
-        <li><strong>FK</strong> <code>session_id</code> (CASCADE)</li>
-        <li><strong>FK</strong> <code>requirement_id</code> (SET NULL)</li>
-        <li><code>code</code>, <code>related_requirement_code</code></li>
-        <li><code>role</code>, <code>goal</code>, <code>benefit</code></li>
-      </ul>
-    </div>
-    <div class="db-box">
-      <div class="db-head">acceptance_criteria</div>
-      <ul>
-        <li><strong>PK</strong> <code>id</code></li>
-        <li><strong>FK</strong> <code>user_story_id</code> (CASCADE)</li>
-        <li><code>code</code> (AC-01.1)</li>
-        <li><code>given_clause</code></li>
-        <li><code>when_clause</code></li>
-        <li><code>then_clause</code></li>
-      </ul>
+    <div class="note-col">
+      <h4>Otomatik kod senkronu</h4>
+      <p>Arayüzde bir gereksinimin kodu değiştiğinde ilgili tüm kullanıcı hikâyeleri anında yeni koda güncellenir.</p>
     </div>
   </div>
-  <div class="callout">
-    <strong>Veri Bütünlüğü:</strong> Her SQLite bağlantısında <code>PRAGMA foreign_keys=ON</code> çalıştırılır. Oturum silmede tüm alt kayıtlar <code>CASCADE</code> ile temizlenir; tekil gereksinim silindiğinde ise bağlı hikâyeler <code>ON DELETE SET NULL</code> sayesinde korunur.
-  </div>
-  <div class="slide-footer"><span>ReqSense · Yazılım Mühendisliği Sunumu</span><span>6 / 12</span></div>
 </section>
 
-<!-- SLIDE 7: NLP ÇEKİRDEĞİ VE FALLBACK -->
+<!-- SLIDE 7: TASARIM DETAYLARI — İNSAN DENETİMİ VE ÇIKTILAR -->
 <section class="slide">
-  <div class="slide-header">
-    <span class="kicker">Bölüm 4 · Yapay Zekâ Çekirdeği</span>
-    <h2>Structured Output, Model Fallback ve Demo Güvencesi</h2>
-  </div>
-  <div class="grid-2">
-    <div class="card">
-      <h3>Deterministik JSON Schema Zorunluluğu</h3>
-      <ul class="clean-list">
-        <li>Google Gemini <strong>Interactions API</strong> (<code>client.interactions.create</code>) üzerinde <code>response_format</code> ile doğrudan <code>LLMAnalysisOutput.model_json_schema()</code> zorlanır.</li>
-        <li>ISO/IEC/IEEE 29148 odaklı <code>SYSTEM_PROMPT</code>: Türkçe çıktı, FR/NFR kodu, MoSCoW etiketi, muğlaklık uyarısı ve Given–When–Then kuralları.</li>
-        <li>Çıktı <code>LLMAnalysisOutput.model_validate_json()</code> ile %100 şema doğrulamasından geçer.</li>
-      </ul>
+  <h2 class="slide-title">İnsan odaklı deneyim ve taşınabilir çıktılar</h2>
+  <p class="slide-lead">
+    Yapay zekâ ilk taslağı saniyeler içinde hazırlar; son söz ve kalite onayı her zaman kullanıcıdadır.
+  </p>
+
+  <div class="two-cols-clean">
+    <div>
+      <h3 class="col-heading">Arayüz tasarım kararları</h3>
+      <div class="clean-rows">
+        <div class="c-row">
+          <strong>Kaydedilmemiş değişiklik koruması</strong>
+          <p>Kullanıcı düzenleme yaptıktan sonra yanlışlıkla sekmeyi kapatmaya veya başka oturuma geçmeye kalkarsa uyarılır.</p>
+        </div>
+        <div class="c-row">
+          <strong>Dışa aktarma öncesi otomatik kayıt</strong>
+          <p>Bekleyen düzenlemeler varken indirme başlatılırsa sistem önce değişiklikleri kaydeder, ardından güncel dosyayı üretir.</p>
+        </div>
+        <div class="c-row">
+          <strong>İki adımlı güvenli silme</strong>
+          <p>Geçmiş oturum panelinde tek tıkla yanlışlıkla veri silinmesini önleyen satır içi onay akışı bulunur.</p>
+        </div>
+      </div>
     </div>
-    <div class="card">
-      <h3>Kesintisiz Çalışma ve Hata Dayanıklılığı</h3>
-      <ul class="clean-list">
-        <li><strong>Otomatik Model Fallback:</strong> Birincil model <code>gemini-3.1-flash-lite</code> yoğunluk (<code>503</code>) veya kota (<code>429</code>) verirse <code>retry_config.max_retries=0</code> sayesinde anında yedek <code>gemini-3.5-flash-lite</code> modeline geçer.</li>
-        <li><strong>401/403 Erken Reddi:</strong> Geçersiz API anahtarı fallback'e düşmeden anında <code>LLMConfigurationError</code> döndürür.</li>
-        <li><strong>Çift Katmanlı Demo Modu:</strong> Sunucu <code>DEMO_MODE=true</code> veya arayüzden istek bazlı <code>use_demo=true</code> ile internet olmadan çalışır.</li>
-      </ul>
+
+    <div>
+      <h3 class="col-heading">Üç hazır dışa aktarma formatı</h3>
+      <div class="format-list">
+        <div class="format-card">
+          <div class="fmt-ext">.MD</div>
+          <div>
+            <h4>Markdown SRS Dokümanı</h4>
+            <p>Başlıklar, düzenli FR/NFR tabloları, belirsizlik özeti ve Given–When–Then maddeleriyle doğrudan dokümantasyona hazır.</p>
+          </div>
+        </div>
+        <div class="format-card">
+          <div class="fmt-ext">.CSV</div>
+          <div>
+            <h4>Excel, Jira ve Trello Tablosu</h4>
+            <p>Türkçe karakterler, virgüller ve çok satırlı açıklamalar bozulmadan standart tablo biçiminde aktarılır.</p>
+          </div>
+        </div>
+        <div class="format-card">
+          <div class="fmt-ext">.JSON</div>
+          <div>
+            <h4>Yapılandırılmış Veri Çıktısı</h4>
+            <p>Oturumun tüm ilişkisel hiyerarşisini diğer yazılım araçlarına entegre edilmeye uygun biçimde sunar.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="slide-footer"><span>ReqSense · Yazılım Mühendisliği Sunumu</span><span>7 / 12</span></div>
 </section>
 
-<!-- SLIDE 8: REST API VE DIŞA AKTARMA -->
+<!-- SLIDE 8: TEKNOLOJİ YIĞINI -->
 <section class="slide">
-  <div class="slide-header">
-    <span class="kicker">Bölüm 3–4 · Backend Servisleri</span>
-    <h2>REST API Sözleşmesi ve Çoklu Format Dışa Aktarma</h2>
-  </div>
-  <div class="grid-2-wide">
-    <div class="card">
-      <h3>7 REST API Uç Noktası</h3>
-      <table class="mini-table">
-        <thead><tr><th>Yöntem &amp; Yol</th><th>İşlev</th><th>Kodlar</th></tr></thead>
-        <tbody>
-          <tr><td><code>GET /api/health</code></td><td>Sağlık, sürüm &amp; aktif model</td><td>200</td></tr>
-          <tr><td><code>POST /api/analyze</code></td><td>NLP analizi &amp; DB kaydı</td><td>201 / 422 / 502 / 503</td></tr>
-          <tr><td><code>GET /api/sessions</code></td><td>Özet sayaçlı oturum listesi</td><td>200</td></tr>
-          <tr><td><code>GET /api/sessions/{id}</code></td><td>Tam oturum detayı</td><td>200 / 404</td></tr>
-          <tr><td><code>PUT /api/sessions/{id}</code></td><td>Atomik upsert güncelleme</td><td>200 / 404 / 422</td></tr>
-          <tr><td><code>DELETE /api/sessions/{id}</code></td><td>Cascade oturum silme</td><td>200 / 404</td></tr>
-          <tr><td><code>GET /api/sessions/{id}/export</code></td><td><code>?format=md|csv|json</code></td><td>200 / 404 / 422</td></tr>
-        </tbody>
-      </table>
+  <h2 class="slide-title">Kullandığımız teknolojiler ve nedenleri</h2>
+  <p class="slide-lead">
+    Kurulumu kolay, taşınabilir, tip güvenli ve modern bir web yığını tercih edildi.
+  </p>
+
+  <div class="tech-table">
+    <div class="tech-row">
+      <div class="tech-cat">Ön Yüz</div>
+      <div class="tech-stack">React 19 · Vite 6 · Tailwind CSS v4</div>
+      <div class="tech-why">Bileşen tabanlı düzenleme tablosu, hızlı geliştirme döngüsü ve sade duyarlı arayüz için.</div>
     </div>
-    <div class="card">
-      <h3>Dışa Aktarma Mühendislik Detayları</h3>
-      <ul class="clean-list">
-        <li><strong>Markdown (.md):</strong> SRS taslak başlıkları, tablo içi <code>|</code> kaçışı ve Given–When–Then bölümleri.</li>
-        <li><strong>CSV (.csv):</strong> RFC 4180 uyumlu UTF-8 çıktı (virgül, çift tırnak ve çok satırlı açıklamalar korumalı).</li>
-        <li><strong>JSON (.json):</strong> Sistem entegrasyonlarına hazır tam hiyerarşik veri.</li>
-        <li><strong>Header Güvenliği:</strong> <code>slugify_filename</code> ile Türkçe dosya adları ASCII'ye çevrilir; CORS'ta <code>Content-Disposition</code> başlığı açılır.</li>
-      </ul>
+    <div class="tech-row">
+      <div class="tech-cat">Arka Yüz</div>
+      <div class="tech-stack">Python 3.12 · FastAPI · Pydantic v2</div>
+      <div class="tech-why">Yüksek performanslı REST API, sıkı veri doğrulama ve otomatik Swagger dokümantasyonu için.</div>
+    </div>
+    <div class="tech-row">
+      <div class="tech-cat">Yapay Zekâ</div>
+      <div class="tech-stack">Google Gemini Interactions API</div>
+      <div class="tech-why">Şema zorunluluğu (Structured Output) ile tutarlı JSON üretimi ve yoğunlukta otomatik yedek model geçişi için.</div>
+    </div>
+    <div class="tech-row">
+      <div class="tech-cat">Veritabanı</div>
+      <div class="tech-stack">SQLite · SQLAlchemy ORM</div>
+      <div class="tech-why">Harici sunucu kurulumu gerektirmeyen tek dosyalı, taşınabilir ilişkisel veri kalıcılığı için.</div>
+    </div>
+    <div class="tech-row">
+      <div class="tech-cat">Doğrulama</div>
+      <div class="tech-stack">pytest · HTTPX · Git (main / dev)</div>
+      <div class="tech-why">İzole otomatik birim/entegrasyon testleri ve düzenli sürüm kontrolü ile güvenli teslim için.</div>
     </div>
   </div>
-  <div class="slide-footer"><span>ReqSense · Yazılım Mühendisliği Sunumu</span><span>8 / 12</span></div>
 </section>
 
-<!-- SLIDE 9: REACT MVP ARAYÜZÜ -->
+<!-- SLIDE 9: DOĞRULAMA VE ÖLÇÜLEN SONUÇLAR -->
 <section class="slide">
-  <div class="slide-header">
-    <span class="kicker">Bölüm 4 · Ön Yüz Deneyimi</span>
-    <h2>React MVP Arayüzü ve Etkileşimli Düzenleme</h2>
-  </div>
-  <div class="grid-3">
-    <div class="card">
-      <h3>Akıllı Giriş Formu</h3>
-      <p>Canlı 20 karakter sayacı, tek tıkla 3 örnek senaryo, çevrimdışı demo kutucuğu ve hata durumunda <em>Yeniden Dene / Demo Moduyla Çalıştır</em> aksiyonları.</p>
+  <h2 class="slide-title">Ölçülen sonuçlar ve kalite doğrulaması</h2>
+  <p class="slide-lead">
+    Sistemin yalnızca çalışması değil; hız, hata toleransı ve güvenlik ölçütlerini karşılaması da testlerle kanıtlandı.
+  </p>
+
+  <div class="big-metrics">
+    <div class="metric-item">
+      <div class="metric-num">39 / 39</div>
+      <div class="metric-title">Otomatik Test Başarısı</div>
+      <p>Tüm birim, API ve uç durum testleri 3,57 saniyede %100 başarıyla geçer.</p>
     </div>
-    <div class="card">
-      <h3>Sekmeli Düzenleme</h3>
-      <p><strong>Gereksinimler</strong> (tür &amp; MoSCoW filtreli, uyarı çözme), <strong>Kullanıcı Hikâyeleri</strong> (canlı önizleme &amp; BDD kriterleri) ve <strong>Proje Özeti</strong> sekmeleri.</p>
+    <div class="metric-item">
+      <div class="metric-num">&lt; 500 ms</div>
+      <div class="metric-title">Yerel İşlem Hızı</div>
+      <p>Oturum listeleme, kaydetme ve dışa aktarma işlemleri yarım saniyenin altındadır.</p>
     </div>
-    <div class="card">
-      <h3>Geçmiş &amp; Veri Güvenliği</h3>
-      <p>Sağdan açılan arama/filtreli <strong>Geçmiş Çekmecesi</strong>, iki adımlı silme onayı, <code>beforeunload</code> uyarısı ve dışa aktarma öncesi otomatik kaydetme.</p>
+    <div class="metric-item">
+      <div class="metric-num">5,3 sn</div>
+      <div class="metric-title">Canlı Yapay Zekâ Analizi</div>
+      <p>Gerçek Gemini API ile staj senaryosu analizi ve belirsizlik tespiti doğrulandı.</p>
+    </div>
+    <div class="metric-item">
+      <div class="metric-num">%100</div>
+      <div class="metric-title">Hedeflenen Kapsam</div>
+      <p>Planlanan tüm Must ve Should gereksinimleri eksiksiz olarak tamamlandı.</p>
     </div>
   </div>
-  <div class="callout">
-    <strong>İzlenebilirlik Senkronizasyonu:</strong> Arayüzde bir gereksinim kodu (ör. <code>FR-01 → FR-10</code>) değiştirildiğinde veya silindiğinde, bağlı tüm kullanıcı hikâyelerindeki <code>related_requirement_code</code> alanı otomatik olarak güncellenir.
+
+  <div class="verify-bar">
+    <div><strong>Hata yönetimi:</strong> Kısa girdi, eksik kayıt, zaman aşımı ve API kesintileri uygulama çökmeden yakalanır.</div>
+    <div><strong>Gizlilik:</strong> API anahtarı ortam değişkeninde tutulur; sağlık ve hata yanıtlarında kesinlikle sızmaz.</div>
   </div>
-  <div class="slide-footer"><span>ReqSense · Yazılım Mühendisliği Sunumu</span><span>9 / 12</span></div>
 </section>
 
-<!-- SLIDE 10: TEST VE DOĞRULAMA SONUÇLARI -->
-<section class="slide">
-  <div class="slide-header">
-    <span class="kicker">Bölüm 5 · Kalite Güvencesi</span>
-    <h2>Otomatik Testler, Performans ve Canlı API Doğrulaması</h2>
+<!-- SLIDE 10: CANLI DEMO VE GELECEK VİZYONU -->
+<section class="slide slide-dark slide-closing">
+  <div class="closing-top">
+    <div class="accent-bar"></div>
+    <h2 class="closing-title">Canlı demo ve sonraki adımlar</h2>
   </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">39 / 39</div><div class="kpi-lbl">Pytest Başarı (%100 · 3.57s)</div></div>
-    <div class="kpi"><div class="kpi-val">&lt; 500 ms</div><div class="kpi-lbl">Yerel CRUD &amp; Export (NFR-01)</div></div>
-    <div class="kpi"><div class="kpi-val">5.30 sn</div><div class="kpi-lbl">Canlı Gemini API Yanıtı</div></div>
-    <div class="kpi"><div class="kpi-val">1602</div><div class="kpi-lbl">Vite Modülü (0 Hata · 2.13s)</div></div>
-  </div>
-  <div class="grid-2">
-    <div class="card">
-      <h3>6 Test Modülü Kapsamı</h3>
-      <ul class="clean-list">
-        <li><code>test_health.py</code> (2) &amp; <code>test_models.py</code> (4): ORM, Cascade ve SET NULL</li>
-        <li><code>test_nlp_service.py</code> (15): Şema, Demo, Mock LLM, Fallback &amp; Hatalar</li>
-        <li><code>test_export_service.py</code> (4) &amp; <code>test_api_routes.py</code> (9): REST &amp; CORS</li>
-        <li><code>test_nfr_and_edge_cases.py</code> (5): Sınır değer, 500 ms, gizlilik</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Canlı API Test Özeti</h3>
-      <p>Örnek staj portalı metni ile gerçek Gemini anahtarı üzerinden <strong>5.30 saniyede</strong> <code>mode=llm</code> yanıtı alındı; <strong>6 gereksinim</strong>, <strong>2 kullanıcı hikâyesi</strong> ve <strong>3 öznel ifade uyarısı</strong> doğrulandı.</p>
-    </div>
-  </div>
-  <div class="slide-footer"><span>ReqSense · Yazılım Mühendisliği Sunumu</span><span>10 / 12</span></div>
-</section>
 
-<!-- SLIDE 11: CANLI DEMO AKIŞI -->
-<section class="slide">
-  <div class="slide-header">
-    <span class="kicker">Bölüm 8 · Canlı Demo Provası</span>
-    <h2>6 Adımlı Canlı Gösterim Senaryosu</h2>
-  </div>
-  <div class="grid-2">
-    <div class="card card-accent-indigo">
-      <h3>Plan A — Canlı Uygulama Akışı</h3>
-      <ol class="clean-list">
-        <li><strong>Girdi Doğrulama:</strong> Kısa metinle <code>HTTP 422</code> Türkçe uyarısını göster.</li>
-        <li><strong>Canlı Analiz:</strong> <em>Üniversite Staj Takip Sistemi</em> senaryosunu analiz et.</li>
-        <li><strong>Kalite Denetimi:</strong> Belirsizlik rozetlerini ve MoSCoW dağılımını incele.</li>
-        <li><strong>Düzenle &amp; Yenile:</strong> Uyarıyı çöz, kaydet (<code>PUT</code>) ve <code>F5</code> ile kalıcılığı kanıtla.</li>
-        <li><strong>Dışa Aktar:</strong> Markdown SRS ve RFC 4180 CSV dosyalarını indir.</li>
-        <li><strong>Geçmiş Yönetimi:</strong> Çekmeceden önceki oturuma geç / sil (<code>404</code>).</li>
+  <div class="closing-grid">
+    <div class="closing-col">
+      <h3>Şimdi canlı göstereceğimiz akış</h3>
+      <ol class="dark-list">
+        <li>Kısa metinle girdi doğrulama korumasını görmek</li>
+        <li>Gerçek bir paydaş metnini analiz edip belirsizlikleri incelemek</li>
+        <li>Satır içi düzenleyip kaydetmek ve sayfa yenileyerek kalıcılığı göstermek</li>
+        <li>Markdown / CSV indirip geçmiş oturum panelini kullanmak</li>
       </ol>
     </div>
-    <div class="card card-accent-amber">
-      <h3>Plan B — Çevrimdışı Sunum Güvencesi</h3>
-      <ul class="clean-list">
-        <li><strong>Anlık Demo Anahtarı:</strong> Arayüzdeki <em>"Çevrimdışı Demo Modunda Analiz Et"</em> kutucuğu veya hata panelindeki <em>"Demo Moduyla Çalıştır"</em> butonu.</li>
-        <li><strong>Hazır Tohumlama Betiği:</strong> <code>backend/scripts/seed_demo_sessions.py</code> ile sunum öncesi 2 eksiksiz oturum tek komutta veritabanına yüklenir.</li>
-        <li><strong>Güvenlik:</strong> Tüm API anahtarları <code>.env</code> içinde tutulur ve <code>.gitignore</code> ile korunur.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="slide-footer"><span>ReqSense · Yazılım Mühendisliği Sunumu</span><span>11 / 12</span></div>
-</section>
 
-<!-- SLIDE 12: SONUÇ VE YOL HARİTASI -->
-<section class="slide">
-  <div class="slide-header">
-    <span class="kicker">Bölüm 6 · Sonuç ve Gelecek Çalışmalar</span>
-    <h2>Kazanımlar, v2.0 Yol Haritası ve Soru-Cevap</h2>
-  </div>
-  <div class="grid-2">
-    <div class="card">
-      <h3>Proje Sonucu (v1.0.0)</h3>
-      <ul class="clean-list">
-        <li>Tüm <strong>Must</strong> ve <strong>Should</strong> kapsam maddeleri %100 tamamlandı.</li>
-        <li>20 günlük yol haritasındaki 9 aşamanın tamamı kod, test ve dokümantasyonlarıyla teslim edildi.</li>
-        <li>Modüler mimari sayesinde yeni dışa aktarma formatları ve LLM modelleri kolayca eklenebilir.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>v2.0 Gelecek Geliştirme Hedefleri</h3>
-      <ul class="clean-list">
-        <li><strong>Belge &amp; Ses Girdisi:</strong> <code>.pdf</code>, <code>.docx</code> ve toplantı ses kayıtlarından toplu analiz.</li>
-        <li><strong>Çift Yönlü Entegrasyon:</strong> Jira, Trello ve GitHub Issues API'lerine doğrudan aktarım.</li>
-        <li><strong>Çelişki Tespiti:</strong> Embedding tabanlı anlamsal tekrar ve çelişki uyarısı.</li>
-        <li><strong>Ekip Çalışması:</strong> Çok kullanıcılı RBAC ve revizyon geçmişi (diff).</li>
+    <div class="closing-col">
+      <h3>Gelecek sürüm vizyonu (v2.0)</h3>
+      <ul class="dark-list">
+        <li>PDF, Word ve toplantı ses kayıtlarından doğrudan analiz</li>
+        <li>Jira, Trello ve GitHub Issues ile çift yönlü aktarım</li>
+        <li>Anlamsal benzerlikle çelişen gereksinimleri otomatik yakalama</li>
+        <li>Çok kullanıcılı ekip çalışması ve revizyon geçmişi</li>
       </ul>
     </div>
   </div>
-  <div class="qa-banner">Teşekkürler — Sorularınızı Yanıtlamaktan Memnuniyet Duyarım</div>
-  <div class="slide-footer"><span>ReqSense · Ecenur Ektaş · Kastamonu Üniversitesi</span><span>12 / 12</span></div>
+
+  <div class="closing-bottom">
+    <span class="thanks">Teşekkürler — Sorularınızı yanıtlamaktan memnuniyet duyarım.</span>
+    <span class="closing-meta">ReqSense · Ecenur Ektaş</span>
+  </div>
 </section>
 """
 
@@ -415,6 +524,9 @@ def build_presentation_pdf() -> Path:
 <head>
   <meta charset="UTF-8" />
   <title>ReqSense — Proje Sunumu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <style>
     @page {{
       size: 13.333in 7.5in;
@@ -426,18 +538,19 @@ def build_presentation_pdf() -> Path:
     html, body {{
       margin: 0;
       padding: 0;
-      font-family: "Segoe UI", "Liberation Sans", Arial, sans-serif;
-      color: #0f172a;
-      background: #ffffff;
+      font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+      color: #18181B;
+      background: #FAF9F6;
+      -webkit-font-smoothing: antialiased;
     }}
     .slide {{
       width: 13.333in;
       height: 7.5in;
-      padding: 0.55in 0.72in 0.65in 0.72in;
+      padding: 0.72in 0.88in;
       position: relative;
       overflow: hidden;
       page-break-after: always;
-      background: #f8fafc;
+      background: #FAF9F6;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
@@ -445,307 +558,646 @@ def build_presentation_pdf() -> Path:
     .slide:last-child {{
       page-break-after: auto;
     }}
-    .slide-cover {{
-      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 58%, #312e81 100%);
-      color: #f8fafc;
-      justify-content: space-between;
-      padding: 0.72in 0.85in;
+    .slide-dark {{
+      background: #141417;
+      color: #F4F4F5;
     }}
-    .cover-top {{
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }}
-    .pill {{
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12pt;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-    }}
-    .pill-indigo {{
-      background: rgba(99, 102, 241, 0.25);
-      color: #c7d2fe;
-      border: 1px solid rgba(165, 180, 252, 0.4);
-    }}
-    .pill-slate {{
-      background: rgba(255, 255, 255, 0.12);
-      color: #e2e8f0;
-    }}
-    .cover-main h1 {{
-      font-size: 62pt;
-      margin: 0 0 14px 0;
+
+    /* Başlıklar */
+    .slide-title {{
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 32pt;
+      font-weight: 500;
+      line-height: 1.15;
       letter-spacing: -0.02em;
-      color: #ffffff;
+      color: #18181B;
+      margin: 0 0 12px 0;
     }}
-    .subtitle {{
-      font-size: 21pt;
-      line-height: 1.4;
-      color: #cbd5e1;
-      margin: 0 0 26px 0;
+    .slide-lead {{
+      font-size: 13.5pt;
+      line-height: 1.5;
+      color: #52525B;
+      margin: 0 0 34px 0;
+      max-width: 82%;
     }}
-    .cover-tags {{
+
+    /* Slayt 1: Kapak */
+    .slide-cover {{
+      justify-content: center;
+      padding: 0.8in 0.92in;
+    }}
+    .cover-grid {{
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+      height: 100%;
+    }}
+    .accent-bar {{
+      width: 48px;
+      height: 4px;
+      background: #14B8A6;
+      border-radius: 2px;
+      margin-bottom: 24px;
+    }}
+    .display-title {{
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 64pt;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.04;
+      color: #FAF9F6;
+      margin: 0 0 22px 0;
+    }}
+    .cover-lead {{
+      font-size: 16pt;
+      line-height: 1.55;
+      color: #A1A1AA;
+      margin: 0 0 42px 0;
+      max-width: 540px;
+    }}
+    .cover-author {{
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       gap: 10px;
+      font-size: 12pt;
+      color: #A1A1AA;
+      border-top: 1px solid #27272A;
+      padding-top: 18px;
+      max-width: 480px;
     }}
-    .cover-tags span {{
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #e0e7ff;
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 11.5pt;
+    .author-name {{
+      color: #FAF9F6;
       font-weight: 600;
     }}
-    .cover-footer {{
+    .author-sep {{
+      color: #52525B;
+    }}
+    .cover-art {{
       display: flex;
-      justify-content: space-between;
-      border-top: 1px solid rgba(255, 255, 255, 0.2);
-      padding-top: 16px;
-      font-size: 12pt;
-      color: #cbd5e1;
+      justify-content: flex-end;
+      align-items: center;
     }}
-    .slide-header {{
-      border-bottom: 2.5px solid #4f46e5;
-      padding-bottom: 10px;
-      margin-bottom: 22px;
+
+    /* Slayt 2: Problem kontrastı */
+    .split-asymmetric {{
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: start;
+      margin-top: 6px;
     }}
-    .kicker {{
-      display: block;
+    .quote-panel {{
+      background: #F2EFE9;
+      border-radius: 16px;
+      padding: 34px 36px;
+      border: 1px solid #E5E0D5;
+    }}
+    .quote-label {{
       font-size: 10.5pt;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #4f46e5;
-      margin-bottom: 4px;
+      letter-spacing: 0.08em;
+      color: #71717A;
+      margin-bottom: 16px;
     }}
-    .slide-header h2 {{
+    .quote-text {{
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 19pt;
+      line-height: 1.55;
+      color: #18181B;
+      margin: 0 0 22px 0;
+    }}
+    .hl-warn {{
+      background: #FEF3C7;
+      color: #92400E;
+      padding: 1px 6px;
+      border-bottom: 2px solid #D97706;
+      border-radius: 3px;
+    }}
+    .quote-caption {{
+      font-size: 11.5pt;
+      line-height: 1.5;
+      color: #52525B;
       margin: 0;
-      font-size: 24pt;
-      color: #0f172a;
     }}
-    .grid-2 {{
+    .editorial-list {{
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-top: 6px;
+    }}
+    .ed-item {{
+      border-left: 2.5px solid #0F766E;
+      padding-left: 20px;
+    }}
+    .ed-item h3 {{
+      font-size: 14.5pt;
+      font-weight: 700;
+      color: #18181B;
+      margin: 0 0 6px 0;
+    }}
+    .ed-item p {{
+      font-size: 12pt;
+      line-height: 1.55;
+      color: #52525B;
+      margin: 0;
+    }}
+
+    /* Slayt 3: 4 Çıktı */
+    .output-grid {{
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      flex: 1;
-      align-content: start;
+      gap: 26px 42px;
+      margin-top: 8px;
     }}
-    .grid-2-wide {{
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 18px;
-      flex: 1;
-      align-content: start;
+    .output-block {{
+      border-top: 1.5px solid #D4D4D8;
+      padding-top: 18px;
     }}
-    .grid-3 {{
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      align-content: start;
+    .output-tag {{
+      display: inline-block;
+      font-size: 10pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 10px;
     }}
-    .grid-4 {{
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      align-content: start;
+    .tag-teal {{ color: #0F766E; }}
+    .tag-amber {{ color: #B45309; }}
+    .tag-slate {{ color: #52525B; }}
+    .output-block h3 {{
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 18.5pt;
+      font-weight: 500;
+      color: #18181B;
+      margin: 0 0 8px 0;
     }}
-    .card {{
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 18px 20px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-    }}
-    .card h3 {{
-      margin: 0 0 10px 0;
-      font-size: 14.5pt;
-      color: #1e293b;
-    }}
-    .card p {{
-      margin: 0;
+    .output-block p {{
       font-size: 12pt;
-      line-height: 1.5;
-      color: #334155;
+      line-height: 1.58;
+      color: #52525B;
+      margin: 0;
     }}
-    .card-accent-rose {{ border-top: 4px solid #e11d48; }}
-    .card-accent-amber {{ border-top: 4px solid #d97706; }}
-    .card-accent-sky {{ border-top: 4px solid #0284c7; }}
-    .card-accent-indigo {{ border-top: 4px solid #4f46e5; }}
-    .step-card {{
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 20px;
+
+    /* Slayt 4: Yatay Akış */
+    .pipeline {{
+      display: grid;
+      grid-template-columns: 1fr 24px 1fr 24px 1fr 24px 1fr;
+      gap: 10px;
+      align-items: stretch;
+      margin-top: 8px;
     }}
-    .step-num {{
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: #4f46e5;
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 16pt;
+    .pipe-step {{
+      background: #FFFFFF;
+      border: 1px solid #E4E4E7;
+      border-radius: 14px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+    }}
+    .pipe-index {{
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 24pt;
+      font-weight: 500;
+      color: #0F766E;
+      line-height: 1;
+      margin-bottom: 14px;
+    }}
+    .pipe-step h3 {{
+      font-size: 13.5pt;
+      font-weight: 700;
+      color: #18181B;
+      margin: 0 0 10px 0;
+    }}
+    .pipe-step p {{
+      font-size: 11.2pt;
+      line-height: 1.55;
+      color: #52525B;
+      margin: 0;
+    }}
+    .pipe-arrow {{
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 12px;
+      font-size: 18pt;
+      color: #A1A1AA;
     }}
-    .step-card h3 {{
-      margin: 0 0 8px 0;
-      font-size: 15pt;
-    }}
-    .step-card p {{
-      margin: 0;
+    .quiet-strip {{
+      margin-top: 30px;
+      padding: 16px 22px;
+      background: #F0FDFA;
+      border-left: 3.5px solid #0F766E;
+      border-radius: 0 10px 10px 0;
       font-size: 11.8pt;
       line-height: 1.5;
-      color: #334155;
+      color: #134E4A;
     }}
-    .callout {{
-      margin-top: 18px;
-      background: #eef2ff;
-      border-left: 5px solid #4f46e5;
-      border-radius: 8px;
-      padding: 13px 18px;
-      font-size: 12pt;
-      line-height: 1.45;
-      color: #1e1b4b;
+
+    /* Slayt 5: Kullanım + Mockup */
+    .usage-layout {{
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 42px;
+      align-items: center;
     }}
-    .clean-list {{
-      margin: 0;
-      padding-left: 18px;
-      font-size: 11.4pt;
-      line-height: 1.52;
-      color: #334155;
+    .mockup-frame {{
+      background: #FFFFFF;
+      border: 1px solid #D4D4D8;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(24, 24, 27, 0.06);
     }}
-    .clean-list li {{
-      margin-bottom: 7px;
+    .mockup-bar {{
+      background: #F4F4F5;
+      border-bottom: 1px solid #E4E4E7;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10pt;
+      color: #52525B;
     }}
-    .mini-table {{
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 10.2pt;
-    }}
-    .mini-table th, .mini-table td {{
-      border: 1px solid #cbd5e1;
-      padding: 6px 8px;
-      text-align: left;
-    }}
-    .mini-table th {{
-      background: #f1f5f9;
-      color: #0f172a;
-    }}
-    .badge {{
+    .dot {{
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #D4D4D8;
       display: inline-block;
-      padding: 2px 7px;
-      border-radius: 5px;
-      font-size: 9pt;
-      font-weight: 700;
     }}
-    .b-must {{ background: #ffe4e6; color: #be123c; }}
-    .b-should {{ background: #fef3c7; color: #b45309; }}
-    .arch-stack {{
+    .mockup-url {{
+      margin-left: 8px;
+      font-weight: 600;
+      color: #27272A;
+    }}
+    .mockup-status {{
+      margin-left: auto;
+      color: #0F766E;
+      font-weight: 700;
+      font-size: 9.5pt;
+    }}
+    .mockup-body {{
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }}
-    .arch-layer {{
-      border-radius: 10px;
-      padding: 16px 20px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-    }}
-    .l-ui {{ border-left: 8px solid #4f46e5; }}
-    .l-api {{ border-left: 8px solid #0284c7; }}
-    .l-svc {{ border-left: 8px solid #059669; }}
-    .l-data {{ border-left: 8px solid #7c3aed; }}
-    .arch-title {{
-      font-size: 14pt;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 4px;
-    }}
-    .arch-detail {{
-      font-size: 11.8pt;
-      color: #334155;
-    }}
-    .db-box {{
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      overflow: hidden;
-    }}
-    .db-head {{
-      background: #1e293b;
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 11.5pt;
-      padding: 9px 12px;
-      font-family: Consolas, monospace;
-    }}
-    .db-box ul {{
-      margin: 0;
-      padding: 10px 14px 12px 24px;
-      font-size: 10.4pt;
-      line-height: 1.5;
-      color: #334155;
-    }}
-    .kpi-row {{
+    .mk-kpis {{
       display: grid;
       grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }}
+    .mk-kpi {{
+      background: #FAF9F6;
+      border: 1px solid #E4E4E7;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+    }}
+    .mk-kpi strong {{
+      font-size: 12pt;
+      color: #18181B;
+    }}
+    .mk-kpi span {{
+      font-size: 8.8pt;
+      color: #71717A;
+    }}
+    .mk-kpi-warn {{
+      background: #FFFBEB;
+      border-color: #FDE68A;
+    }}
+    .mk-tabs {{
+      display: flex;
       gap: 16px;
-      margin-bottom: 18px;
+      border-bottom: 1px solid #E4E4E7;
+      padding-bottom: 6px;
+      font-size: 9.8pt;
+      color: #71717A;
     }}
-    .kpi {{
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-top: 4px solid #4f46e5;
-      border-radius: 10px;
-      padding: 14px 16px;
-      text-align: center;
-    }}
-    .kpi-val {{
-      font-size: 25pt;
-      font-weight: 800;
-      color: #312e81;
-    }}
-    .kpi-lbl {{
-      margin-top: 4px;
-      font-size: 10.5pt;
-      font-weight: 600;
-      color: #475569;
-    }}
-    .qa-banner {{
-      margin-top: 18px;
-      background: #1e1b4b;
-      color: #ffffff;
-      text-align: center;
-      padding: 14px 20px;
-      border-radius: 10px;
-      font-size: 14pt;
+    .mk-tab.active {{
+      color: #0F766E;
       font-weight: 700;
+      border-bottom: 2px solid #0F766E;
+      padding-bottom: 6px;
+      margin-bottom: -7px;
     }}
-    code {{
-      font-family: Consolas, "Courier New", monospace;
-      background: #f1f5f9;
-      color: #0f172a;
-      padding: 1px 5px;
+    .mk-row {{
+      border: 1px solid #E4E4E7;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #FFFFFF;
+    }}
+    .mk-row-top {{
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }}
+    .mk-code {{
+      font-size: 9pt;
+      font-weight: 700;
+      background: #F4F4F5;
+      padding: 2px 6px;
       border-radius: 4px;
-      font-size: 92%;
     }}
-    .slide-footer {{
-      position: absolute;
-      left: 0.72in;
-      right: 0.72in;
-      bottom: 0.24in;
+    .mk-pill {{
+      font-size: 8.5pt;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }}
+    .mk-pill.must {{ background: #FEE2E2; color: #991B1B; }}
+    .mk-pill.should {{ background: #FEF3C7; color: #92400E; }}
+    .mk-title {{
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #18181B;
+    }}
+    .mk-desc {{
+      font-size: 9.5pt;
+      color: #52525B;
+      line-height: 1.45;
+    }}
+    .mk-warn-box {{
+      margin-top: 6px;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 6px;
+      padding: 7px 9px;
+      font-size: 9pt;
+      color: #92400E;
+      line-height: 1.4;
+    }}
+    .usage-steps {{
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }}
+    .u-step {{
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }}
+    .u-num {{
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #0F766E;
+      color: #FAF9F6;
+      font-size: 11pt;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }}
+    .u-step h3 {{
+      font-size: 13pt;
+      font-weight: 700;
+      margin: 0 0 4px 0;
+      color: #18181B;
+    }}
+    .u-step p {{
+      font-size: 11.2pt;
+      line-height: 1.5;
+      color: #52525B;
+      margin: 0;
+    }}
+
+    /* Slayt 6: Veri ve İzlenebilirlik */
+    .er-visual {{
+      margin: 2px 0 24px 0;
+    }}
+    .three-notes {{
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      border-top: 1px solid #D4D4D8;
+      padding-top: 22px;
+    }}
+    .note-col h4 {{
+      font-size: 12.5pt;
+      font-weight: 700;
+      color: #18181B;
+      margin: 0 0 6px 0;
+    }}
+    .note-col p {{
+      font-size: 11.2pt;
+      line-height: 1.55;
+      color: #52525B;
+      margin: 0;
+    }}
+
+    /* Slayt 7: İnsan Denetimi & Çıktılar */
+    .two-cols-clean {{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 52px;
+      margin-top: 4px;
+    }}
+    .col-heading {{
+      font-size: 11pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #0F766E;
+      margin: 0 0 18px 0;
+    }}
+    .clean-rows {{
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }}
+    .c-row {{
+      border-bottom: 1px solid #E4E4E7;
+      padding-bottom: 16px;
+    }}
+    .c-row:last-child {{
+      border-bottom: none;
+    }}
+    .c-row strong {{
+      display: block;
+      font-size: 13pt;
+      color: #18181B;
+      margin-bottom: 5px;
+    }}
+    .c-row p {{
+      font-size: 11.5pt;
+      line-height: 1.5;
+      color: #52525B;
+      margin: 0;
+    }}
+    .format-list {{
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }}
+    .format-card {{
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: #FFFFFF;
+      border: 1px solid #E4E4E7;
+      border-radius: 12px;
+      padding: 16px 18px;
+    }}
+    .fmt-ext {{
+      font-family: Consolas, monospace;
+      font-size: 11pt;
+      font-weight: 700;
+      color: #0F766E;
+      background: #F0FDFA;
+      border: 1px solid #CCFBF1;
+      padding: 6px 10px;
+      border-radius: 8px;
+      min-width: 64px;
+      text-align: center;
+      flex-shrink: 0;
+    }}
+    .format-card h4 {{
+      font-size: 12.5pt;
+      font-weight: 700;
+      color: #18181B;
+      margin: 0 0 4px 0;
+    }}
+    .format-card p {{
+      font-size: 11pt;
+      line-height: 1.48;
+      color: #52525B;
+      margin: 0;
+    }}
+
+    /* Slayt 8: Teknolojiler */
+    .tech-table {{
+      display: flex;
+      flex-direction: column;
+      border-top: 1.5px solid #18181B;
+      margin-top: 4px;
+    }}
+    .tech-row {{
+      display: grid;
+      grid-template-columns: 150px 330px 1fr;
+      gap: 24px;
+      align-items: baseline;
+      padding: 20px 4px;
+      border-bottom: 1px solid #E4E4E7;
+    }}
+    .tech-cat {{
+      font-size: 10.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #0F766E;
+    }}
+    .tech-stack {{
+      font-size: 13pt;
+      font-weight: 700;
+      color: #18181B;
+    }}
+    .tech-why {{
+      font-size: 11.8pt;
+      line-height: 1.5;
+      color: #52525B;
+    }}
+
+    /* Slayt 9: Büyük Metrikler */
+    .big-metrics {{
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      margin-top: 14px;
+    }}
+    .metric-item {{
+      border-top: 2px solid #0F766E;
+      padding-top: 20px;
+    }}
+    .metric-num {{
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 40pt;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #18181B;
+      line-height: 1.05;
+      margin-bottom: 10px;
+    }}
+    .metric-title {{
+      font-size: 12.5pt;
+      font-weight: 700;
+      color: #18181B;
+      margin-bottom: 8px;
+    }}
+    .metric-item p {{
+      font-size: 11.2pt;
+      line-height: 1.55;
+      color: #52525B;
+      margin: 0;
+    }}
+    .verify-bar {{
+      margin-top: 46px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      background: #F2EFE9;
+      border-radius: 12px;
+      padding: 20px 26px;
+      font-size: 11.5pt;
+      line-height: 1.55;
+      color: #27272A;
+    }}
+
+    /* Slayt 10: Kapanış */
+    .slide-closing {{
+      justify-content: space-between;
+      padding: 0.78in 0.92in;
+    }}
+    .closing-title {{
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 36pt;
+      font-weight: 500;
+      color: #FAF9F6;
+      margin: 0;
+    }}
+    .closing-grid {{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      margin-top: 10px;
+    }}
+    .closing-col h3 {{
+      font-size: 11.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #5EEAD4;
+      margin: 0 0 18px 0;
+    }}
+    .dark-list {{
+      margin: 0;
+      padding-left: 20px;
+      font-size: 13pt;
+      line-height: 1.75;
+      color: #D4D4D8;
+    }}
+    .dark-list li {{
+      margin-bottom: 8px;
+    }}
+    .closing-bottom {{
       display: flex;
       justify-content: space-between;
-      font-size: 9.5pt;
-      color: #64748b;
-      border-top: 1px solid #e2e8f0;
-      padding-top: 6px;
+      align-items: center;
+      border-top: 1px solid #27272A;
+      padding-top: 20px;
+    }}
+    .thanks {{
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 17pt;
+      color: #FAF9F6;
+    }}
+    .closing-meta {{
+      font-size: 11.5pt;
+      color: #A1A1AA;
     }}
   </style>
 </head>
@@ -773,6 +1225,7 @@ def build_presentation_pdf() -> Path:
             "--disable-gpu",
             "--no-sandbox",
             "--no-pdf-header-footer",
+            "--virtual-time-budget=8000",
             f"--print-to-pdf={OUTPUT_PDF}",
             tmp_html_path.as_uri(),
         ]
